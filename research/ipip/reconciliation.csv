@@ -1,0 +1,968 @@
+item_num,mapping_item_text,catalog_item_text,n_scales,status
+H133,Accept apologies easily.,Accept apologies easily.,1,matched_exact_text
+H515,Accept challenging tasks.,Accept challenging tasks.,2,matched_exact_text
+H139,Accept others' weaknesses.,Accept others' weaknesses.,1,matched_exact_text
+H106,Accept people as they are.,Accept people as they are.,6,matched_exact_text
+H554,Accomplish a lot of work.,Accomplish a lot of work.,4,matched_exact_text
+H230,Accomplish my work on time.,Accomplish my work on time.,1,matched_exact_text
+H152,Acknowledge others' accomplishments.,Acknowledge others' accomplishments.,2,matched_exact_text
+H178,Act according to my conscience.,Act according to my conscience.,2,matched_exact_text
+H794,Act at the expense of others.,Act at the expense of others.,2,matched_exact_text
+H41,Act comfortably with others.,Act comfortably with others.,5,matched_exact_text
+H866,Act quickly without thinking.,Act quickly without thinking.,2,matched_exact_text
+H871,Act wild and crazy.,Act wild and crazy.,8,matched_exact_text
+H784,Act without consulting others.,Act without consulting others.,1,matched_exact_text
+H848,Act without planning.,Act without planning.,2,matched_exact_text
+H846,Act without thinking.,Act without thinking.,1,matched_exact_text
+H2000,Adapt easily to new situations.,Adapt easily to new situations.,3,matched_exact_text
+H1419,Agree to anything.,Agree to anything.,1,matched_exact_text
+P454,Always admit it when I make a mistake.,Always admit it when I make a mistake.,1,matched_exact_text
+P427,Always know what I am doing.,Always know what I am doing.,1,matched_exact_text
+P433,Always know why I do things.,Always know why I do things.,1,matched_exact_text
+H763,Am a bad loser.,Am a bad loser.,2,matched_exact_text
+H1460,Am a creature of habit.,Am a creature of habit.,3,matched_exact_text
+H589,Am a very private person.,Am a very private person.,3,matched_exact_text
+X251,Am able to control my cravings.,Am able to control my cravings.,3,matched_exact_text
+H1165,Am able to cooperate with others.,Am able to cooperate with others.,1,matched_exact_text
+H1317,Am able to find out things by myself.,Am able to find out things by myself.,1,matched_exact_text
+H1197,Am able to stand up for myself.,Am able to stand up for myself.,1,matched_exact_text
+H968,Am afraid of many things.,Am afraid of many things.,3,matched_exact_text
+H905,Am afraid that I will do the wrong thing.,Am afraid that I will do the wrong thing.,4,matched_exact_text
+H655,Am afraid to draw attention to myself.,Am afraid to draw attention to myself.,3,matched_exact_text
+H58,Am always busy.,Am always busy.,5,matched_exact_text
+H568,Am always in the same mood.,Am always in the same mood.,1,matched_exact_text
+H54,Am always on the go.,,3,missing_from_catalog
+X87,Am always prepared.,Am always prepared.,7,matched_exact_text
+H440,Am always ready to start afresh.,Am always ready to start afresh.,1,matched_exact_text
+E82,Am annoyed by others' mistakes.,Am annoyed by others' mistakes.,3,matched_exact_text
+H651,Am apprehensive about new encounters.,Am apprehensive about new encounters.,3,matched_exact_text
+H312,Am attached to conventional ways.,Am attached to conventional ways.,3,matched_exact_text
+E64,Am calm even in tense situations.,Am calm even in tense situations.,4,matched_exact_text
+E16,Am careful to avoid making mistakes.,Am careful to avoid making mistakes.,1,matched_exact_text
+X197,Am comfortable in unfamiliar situations.,Am comfortable in unfamiliar situations.,4,matched_exact_text
+H1100,Am concerned about others.,,6,missing_from_catalog
+E158,Am continually losing things.,Am continually losing things.,1,matched_exact_text
+X253,Am deeply moved by others' misfortunes.,Am deeply moved by others' misfortunes.,5,matched_exact_text
+P479,Am devoted to religion.,Am devoted to religion.,1,matched_exact_text
+H2001,Am easily confused.,Am easily confused.,1,matched_exact_text
+H647,Am easily discouraged.,Am easily discouraged.,6,matched_exact_text
+H843,Am easily distracted.,,2,missing_from_catalog
+H927,Am easily disturbed.,,3,missing_from_catalog
+E19,Am easily excited.,Am easily excited.,1,matched_exact_text
+H945,Am easily frightened.,Am easily frightened.,1,matched_exact_text
+H987,Am easily hurt.,Am easily hurt.,4,matched_exact_text
+H991,Am easily intimidated.,,5,missing_from_catalog
+H992,Am easily moved to tears.,Am easily moved to tears.,5,matched_exact_text
+H762,Am easily offended.,Am easily offended.,3,matched_exact_text
+H641,Am easily put out.,Am easily put out.,2,matched_exact_text
+E15,Am easily talked into doing silly things.,Am easily talked into doing silly things.,2,matched_exact_text
+H882,Am easy to satisfy.,Am easy to satisfy.,4,matched_exact_text
+E162,Am embarrassed to have people see my home.,Am embarrassed to have people see my home.,1,matched_exact_text
+X163,Am exacting in my work.,Am exacting in my work.,8,matched_exact_text
+H683,Am filled with doubts about things.,Am filled with doubts about things.,5,matched_exact_text
+H53,Am full of ideas.,Am full of ideas.,5,matched_exact_text
+P364,Am good at making impromptu speeches.,Am good at making impromptu speeches.,3,matched_exact_text
+H1246,Am good at many things.,Am good at many things.,5,matched_exact_text
+H1068,Am good at taking advice.,Am good at taking advice.,1,matched_exact_text
+H941,Am guided by my moods.,Am guided by my moods.,2,matched_exact_text
+H596,Am hard to get to know.,,9,missing_from_catalog
+H277,Am hard to satisfy.,Am hard to satisfy.,1,matched_exact_text
+H686,Am hard to understand.,,1,missing_from_catalog
+H137,Am inclined to forgive others.,Am inclined to forgive others.,2,matched_exact_text
+X203,Am indifferent to the feelings of others.,Am indifferent to the feelings of others.,4,matched_exact_text
+E25,Am inexplicably happy some of the time.,Am inexplicably happy some of the time.,1,matched_exact_text
+H2021,Am interested in many things.,Am interested in many things.,4,matched_exact_text
+H21,Am interested in people.,Am interested in people.,6,matched_exact_text
+P441,Am likely to show off if I get the chance.,Am likely to show off if I get the chance.,1,matched_exact_text
+H1302,Am never at a loss for words.,Am never at a loss for words.,2,matched_exact_text
+E22,Am nice to store clerks.,Am nice to store clerks.,1,matched_exact_text
+H459,Am not afraid of providing criticism.,Am not afraid of providing criticism.,3,matched_exact_text
+P490,Am not always honest with myself.,Am not always honest with myself.,1,matched_exact_text
+P447,Am not always what I appear to be.,Am not always what I appear to be.,1,matched_exact_text
+E96,Am not as strict as I should be.,Am not as strict as I should be.,1,matched_exact_text
+X209,Am not bothered by difficult social situations.,Am not bothered by difficult social situations.,2,matched_exact_text
+E7,Am not bothered by disorder.,Am not bothered by disorder.,7,matched_exact_text
+E100,Am not bothered by messy people.,Am not bothered by messy people.,5,matched_exact_text
+P397,Am not concerned with making a good impression.,Am not concerned with making a good impression.,2,matched_exact_text
+H386,Am not disturbed by events.,Am not disturbed by events.,2,matched_exact_text
+X202,Am not easily affected by my emotions.,Am not easily affected by my emotions.,3,matched_exact_text
+X180,Am not easily amused.,Am not easily amused.,2,matched_exact_text
+X23,Am not easily annoyed.,Am not easily annoyed.,7,matched_exact_text
+X138,Am not easily bothered by things.,Am not easily bothered by things.,12,matched_exact_text
+H268,Am not easily distracted.,Am not easily distracted.,1,matched_exact_text
+H1046,Am not easily disturbed by events.,,2,missing_from_catalog
+X59,Am not easily frustrated.,Am not easily frustrated.,5,matched_exact_text
+H562,Am not easily stirred.,,1,missing_from_catalog
+X242,Am not embarrassed easily.,Am not embarrassed easily.,5,matched_exact_text
+P430,Am not good at getting people to like me.,Am not good at getting people to like me.,1,matched_exact_text
+P468,Am not good at telling jokes.,Am not good at telling jokes.,1,matched_exact_text
+X110,Am not highly motivated to succeed.,Am not highly motivated to succeed.,8,matched_exact_text
+H619,Am not in the mood for anything.,Am not in the mood for anything.,1,matched_exact_text
+E9,Am not in touch with my feelings.,Am not in touch with my feelings.,2,matched_exact_text
+X228,Am not interested in abstract ideas.,Am not interested in abstract ideas.,11,matched_exact_text
+X227,Am not interested in other people's problems.,Am not interested in other people's problems.,7,matched_exact_text
+X214,Am not interested in speculating about things.,Am not interested in speculating about things.,2,matched_exact_text
+X239,Am not interested in theoretical discussions.,Am not interested in theoretical discussions.,8,matched_exact_text
+X165,Am not really interested in others.,Am not really interested in others.,6,matched_exact_text
+X105,Am not sure where my life is going.,Am not sure where my life is going.,5,matched_exact_text
+H640,Am often down in the dumps.,Am often down in the dumps.,7,matched_exact_text
+X84,Am often in a bad mood.,Am often in a bad mood.,7,matched_exact_text
+X93,Am often late to work.,Am often late to work.,1,matched_exact_text
+H37,Am on good terms with nearly everyone.,Am on good terms with nearly everyone.,4,matched_exact_text
+X148,Am open about my feelings.,Am open about my feelings.,5,matched_exact_text
+X85,Am open about myself to others.,Am open about myself to others.,3,matched_exact_text
+X62,Am open to change.,Am open to change.,4,matched_exact_text
+H1325,Am out for my own personal gain.,Am out for my own personal gain.,2,matched_exact_text
+E174,Am passionate about causes.,Am passionate about causes.,2,matched_exact_text
+E29,Am polite to strangers.,Am polite to strangers.,1,matched_exact_text
+H717,Am preoccupied with myself.,Am preoccupied with myself.,3,matched_exact_text
+H957,Am put off by unexpected events.,Am put off by unexpected events.,1,matched_exact_text
+H289,Am quick to correct others.,Am quick to correct others.,1,matched_exact_text
+E65,Am quick to judge others.,Am quick to judge others.,4,matched_exact_text
+X100,Am quick to understand things.,Am quick to understand things.,6,matched_exact_text
+H661,Am quiet around strangers.,,4,missing_from_catalog
+H442,Am ready to do battle for a cause.,Am ready to do battle for a cause.,1,matched_exact_text
+E141,Am relaxed most of the time.,Am relaxed most of the time.,13,matched_exact_text
+H1166,Am resigned to my fate.,Am resigned to my fate.,1,matched_exact_text
+H1366,Am skilled in handling social situations.,Am skilled in handling social situations.,5,matched_exact_text
+A72,Am strongly influenced by the good moods of others.,Am strongly influenced by the good moods of others.,1,matched_exact_text
+H352,Am sure of my ground.,Am sure of my ground.,4,matched_exact_text
+E146,Am swayed by my emotions.,Am swayed by my emotions.,1,matched_exact_text
+H518,Am the first to act.,Am the first to act.,2,matched_exact_text
+H1447,Am the last to laugh at a joke.,Am the last to laugh at a joke.,2,matched_exact_text
+H34,Am the life of the party.,,7,missing_from_catalog
+A11,Am unaffected by other people's happiness.,Am unaffected by other people's happiness.,1,matched_exact_text
+A67,Am unaffected by the suffering of others.,Am unaffected by the suffering of others.,1,matched_exact_text
+P472,Am under constant pressure.,Am under constant pressure.,1,matched_exact_text
+A135,Am upset by the misfortunes of strangers.,Am upset by the misfortunes of strangers.,1,matched_exact_text
+A122,Am usually aware of the way that I'm feeling.,Am usually aware of the way that I'm feeling.,1,matched_exact_text
+H737,Am very pleased with myself.,,4,missing_from_catalog
+H1001,Am wary of others.,Am wary of others.,4,matched_exact_text
+H9,Am willing to talk about myself.,Am willing to talk about myself.,2,matched_exact_text
+X3,Am willing to try anything once.,Am willing to try anything once.,6,matched_exact_text
+H1093,Amuse my friends.,Amuse my friends.,6,matched_exact_text
+H2003,Amuse myself easily.,Amuse myself easily.,1,matched_exact_text
+E124,Anticipate the needs of others.,Anticipate the needs of others.,5,matched_exact_text
+H210,Appreciate good manners.,Appreciate good manners.,1,matched_exact_text
+E128,Appreciate people who wait on me.,Appreciate people who wait on me.,1,matched_exact_text
+H1340,Appreciate the viewpoints of others.,Appreciate the viewpoints of others.,1,matched_exact_text
+H546,Approach others in a positive manner.,Approach others in a positive manner.,1,matched_exact_text
+H1234,Ask questions that nobody else does.,Ask questions that nobody else does.,1,matched_exact_text
+E1,Automatically take charge.,Automatically take charge.,3,matched_exact_text
+H598,Avoid company.,Avoid company.,2,matched_exact_text
+H648,Avoid contacts with others.,Avoid contacts with others.,8,matched_exact_text
+H650,Avoid crowds.,,2,missing_from_catalog
+H317,Avoid dangerous situations.,Avoid dangerous situations.,4,matched_exact_text
+X109,Avoid difficult reading material.,Avoid difficult reading material.,9,matched_exact_text
+H252,Avoid mistakes.,Avoid mistakes.,1,matched_exact_text
+X248,Avoid philosophical discussions.,Avoid philosophical discussions.,7,matched_exact_text
+H827,Avoid responsibilities.,Avoid responsibilities.,1,matched_exact_text
+H1169,Back out at the last moment.,Back out at the last moment.,1,matched_exact_text
+H764,Barge in on conversations.,Barge in on conversations.,1,matched_exact_text
+A26,"Base my goals in life on inspiration, rather than logic.","Base my goals in life on inspiration, rather than logic.",1,matched_exact_text
+H959,Become overwhelmed by events.,Become overwhelmed by events.,4,matched_exact_text
+H218,Behave properly.,Behave properly.,1,matched_exact_text
+E28,Believe appearances are important.,Believe that appearances are important.,2,text_differs
+E51,Believe crying helps me feel better.,Believe that crying helps me feel better.,1,text_differs
+A124,Believe emotions give direction to life.,Believe that emotions give direction to life.,1,text_differs
+A6,Believe important decisions should be based on logical reasoning.,Believe that important decisions should be based on logical reasoning.,1,text_differs
+X75,Believe in a logical answer for everything.,Believe in a logical answer for everything.,2,matched_exact_text
+X173,Believe in an eye for an eye.,Believe in an eye for an eye.,4,matched_exact_text
+P353,Believe in equality between all races.,Believe in equality between all races.,1,matched_exact_text
+H114,Believe in human goodness.,Believe in human goodness.,4,matched_exact_text
+X35,Believe in one true religion.,Believe in one true religion.,5,matched_exact_text
+P464,Believe in sexual modesty.,Believe in sexual modesty.,1,matched_exact_text
+X123,Believe in the importance of art.,Believe in the importance of art.,10,matched_exact_text
+X178,Believe laws should be strictly enforced.,Believe that laws should be strictly enforced.,5,text_differs
+H698,Believe only in myself.,Believe only in myself.,2,matched_exact_text
+X70,Believe people should fend for themselves.,Believe that people should fend for themselves.,2,text_differs
+X219,Believe that criminals should receive help rather than punishment.,Believe that criminals should receive help rather than punishment.,4,matched_exact_text
+P409,Believe that events in my life are determined only by me.,Believe that events in my life are determined only by me.,1,matched_exact_text
+H736,Believe that I am better than others.,,4,missing_from_catalog
+H740,Believe that I am important.,Believe that I am important.,2,matched_exact_text
+H549,Believe that others have good intentions.,Believe that others have good intentions.,4,matched_exact_text
+X189,Believe that people are basically moral.,Believe that people are basically moral.,2,matched_exact_text
+X80,Believe that people are essentially evil.,Believe that people are essentially evil.,4,matched_exact_text
+X139,Believe that people seldom tell you the whole story.,Believe that people seldom tell you the whole story.,1,matched_exact_text
+H433,Believe that the end justifies the means.,Believe that the end justifies the means.,1,matched_exact_text
+X184,Believe that there is no absolute right and wrong.,Believe that there is no absolute right and wrong.,3,matched_exact_text
+X20,Believe that too much tax money goes to support artists.,Believe that too much tax money goes to support artists.,4,matched_exact_text
+X130,Believe that we coddle criminals too much.,Believe that we coddle criminals too much.,2,matched_exact_text
+X157,Believe that we should be tough on crime.,Believe that we should be tough on crime.,4,matched_exact_text
+A24,Believe the poor deserve our sympathy.,Believe that the poor deserve our sympathy.,1,text_differs
+E138,Believe there are many sides to most issues.,Believe that there are many sides to most issues.,1,text_differs
+P383,Believe there is never an excuse for lying.,Believe that there is never an excuse for lying.,1,text_differs
+H1176,Blurt out whatever comes into my mind.,Blurt out whatever comes into my mind.,2,matched_exact_text
+H746,Boast about my virtues.,Boast about my virtues.,2,matched_exact_text
+H1146,Bottle up my feelings.,Bottle up my feelings.,4,matched_exact_text
+H1018,Break my promises.,,2,missing_from_catalog
+H1346,Break rules.,Break rules.,7,matched_exact_text
+H944,Burst into tears.,Burst into tears.,1,matched_exact_text
+H128,Can accept a lot from others.,Can accept a lot from others.,1,matched_exact_text
+H921,Can be stirred up easily.,Can be stirred up easily.,1,matched_exact_text
+H1321,Can easily link facts together.,Can easily link facts together.,1,matched_exact_text
+H533,Can easily push myself forward.,Can easily push myself forward.,1,matched_exact_text
+H1322,Can handle a lot of information.,Can handle a lot of information.,6,matched_exact_text
+H470,Can handle complex problems.,Can handle complex problems.,4,matched_exact_text
+H457,Can manage many things at the same time.,Can manage many things at the same time.,4,matched_exact_text
+E172,Can never find anything.,Can never find anything.,1,matched_exact_text
+H492,Can perform a wide variety of tasks.,Can perform a wide variety of tasks.,3,matched_exact_text
+H1247,Can say things beautifully.,Can say things beautifully.,1,matched_exact_text
+E153,Can see different points of view.,Can see different points of view.,1,matched_exact_text
+H356,Can stand criticism.,Can stand criticism.,2,matched_exact_text
+H439,Can tackle anything.,Can tackle anything.,2,matched_exact_text
+H409,Can take strong measures.,Can take strong measures.,2,matched_exact_text
+H1137,Can talk others into doing things.,Can talk others into doing things.,6,matched_exact_text
+H391,Can work under pressure.,Can work under pressure.,2,matched_exact_text
+X237,Can't be bothered with other's needs.,Can't be bothered with other's needs.,2,matched_exact_text
+H1380,Can't come up with new ideas.,Can't come up with new ideas.,4,matched_exact_text
+H936,Can't concentrate.,Can't concentrate.,1,matched_exact_text
+H965,Can't do without the company of others.,Can't do without the company of others.,3,matched_exact_text
+A14,Can't help but look upset when something bad happens.,Can't help but look upset when something bad happens.,1,matched_exact_text
+H901,Can't make up my mind.,Can't make up my mind.,4,matched_exact_text
+H985,Can't stand being alone.,Can't stand being alone.,1,matched_exact_text
+H292,Can't stand being contradicted.,Can't stand being contradicted.,3,matched_exact_text
+X206,Can't stand confrontations.,Can't stand confrontations.,2,matched_exact_text
+E78,Can't stand weak people.,Can't stand weak people.,1,matched_exact_text
+H176,Care about justice.,Care about justice.,1,matched_exact_text
+H258,Carry out my plans.,Carry out my plans.,6,matched_exact_text
+H1227,Carry the conversation to a higher level.,Carry the conversation to a higher level.,8,matched_exact_text
+X275,Catch on to things quickly.,Catch on to things quickly.,3,matched_exact_text
+H577,Challenge others' points of view.,Challenge others' points of view.,2,matched_exact_text
+H926,Change my mood a lot.,Change my mood a lot.,3,matched_exact_text
+E147,Change myself to suit others.,Change myself to suit others.,2,matched_exact_text
+X198,Cheat to get ahead.,Cheat to get ahead.,4,matched_exact_text
+H232,Check over my work.,Check over my work.,1,matched_exact_text
+E48,Cheer loudly at sporting events.,Cheer loudly at sporting events.,1,matched_exact_text
+H1151,Cheer people up.,Cheer people up.,4,matched_exact_text
+E152,Cherish mementos.,Cherish mementos.,1,matched_exact_text
+H673,Choose my words with care.,Choose my words with care.,3,matched_exact_text
+H833,Choose the easy way.,Choose the easy way.,1,matched_exact_text
+H2008,Come straight to the point.,Come straight to the point.,1,matched_exact_text
+H393,Come up with a solution right away.,Come up with a solution right away.,1,matched_exact_text
+H479,Come up with alternatives.,Come up with alternatives.,1,matched_exact_text
+H447,Come up with bold plans.,Come up with bold plans.,2,matched_exact_text
+H2009,Come up with good solutions.,Come up with good solutions.,3,matched_exact_text
+H1230,Come up with something new.,Come up with something new.,1,matched_exact_text
+H1468,Come up with unworkable plans.,Come up with unworkable plans.,1,matched_exact_text
+H1429,Comment loudly about others.,Comment loudly about others.,1,matched_exact_text
+H1285,Complete tasks successfully.,Complete tasks successfully.,7,matched_exact_text
+H1056,Conform to others' opinions.,Conform to others' opinions.,2,matched_exact_text
+X125,Consider myself an average person.,Consider myself an average person.,4,matched_exact_text
+H286,Continue until everything is perfect.,Continue until everything is perfect.,6,matched_exact_text
+H808,Contradict others.,Contradict others.,3,matched_exact_text
+H1041,Copy others.,Copy others.,1,matched_exact_text
+H1360,Counter others' arguments.,Counter others' arguments.,1,matched_exact_text
+H279,Criticize others' shortcomings.,Criticize others' shortcomings.,1,matched_exact_text
+H2011,Cry during movies.,Cry during movies.,4,matched_exact_text
+H2012,Cry easily.,Cry easily.,4,matched_exact_text
+H1081,Cut conversations short.,Cut conversations short.,1,matched_exact_text
+H422,Cut others to pieces.,Cut others to pieces.,1,matched_exact_text
+H450,Dare to say anything.,Dare to say anything.,1,matched_exact_text
+H525,Demand attention.,Demand attention.,3,matched_exact_text
+H285,Demand explanations from others.,Demand explanations from others.,1,matched_exact_text
+H779,Demand obedience.,,1,missing_from_catalog
+H290,Demand perfection in others.,Demand perfection in others.,1,matched_exact_text
+H288,Demand quality.,Demand quality.,2,matched_exact_text
+H769,Demand to be the center of interest.,Demand to be the center of interest.,1,matched_exact_text
+H1293,Detect mistakes.,Detect mistakes.,1,matched_exact_text
+H2013,Disclose my intimate thoughts.,Disclose my intimate thoughts.,3,matched_exact_text
+A2,Dislike being around happy people when I'm feeling sad.,Dislike being around happy people when I'm feeling sad.,1,matched_exact_text
+P410,Dislike being complimented.,Dislike being complimented.,1,matched_exact_text
+X169,Dislike being the center of attention.,Dislike being the center of attention.,4,matched_exact_text
+H1063,Dislike changes.,,4,missing_from_catalog
+A42,Dislike children's birthday parties.,Dislike children's birthday parties.,1,matched_exact_text
+X108,Dislike competing with others.,Dislike competing with others.,1,matched_exact_text
+P341,Dislike having authority over others.,Dislike having authority over others.,1,matched_exact_text
+H271,Dislike imperfect work.,Dislike imperfect work.,1,matched_exact_text
+H1401,Dislike learning.,Dislike learning.,3,matched_exact_text
+X215,Dislike loud music.,Dislike loud music.,5,matched_exact_text
+X15,Dislike myself.,Dislike myself.,9,matched_exact_text
+E131,Dislike neighbors living too close.,Dislike neighbors living too close.,1,matched_exact_text
+E36,Dislike new foods.,Dislike new foods.,3,matched_exact_text
+X122,Dislike routine.,Dislike routine.,2,matched_exact_text
+P359,Dislike taking responsibility for making decisions.,Dislike taking responsibility for making decisions.,1,matched_exact_text
+X212,Dislike talking about myself.,Dislike talking about myself.,3,matched_exact_text
+H1458,Dislike the unknown.,Dislike the unknown.,1,matched_exact_text
+X230,Dislike works of fiction.,Dislike works of fiction.,1,matched_exact_text
+X117,Disliked math in school.,Disliked math in school.,1,matched_exact_text
+H88,Disregard rules.,Disregard rules.,3,matched_exact_text
+H426,Disregard the opinions of others.,Disregard the opinions of others.,1,matched_exact_text
+H1195,Distrust people.,,6,missing_from_catalog
+H79,Do a lot in my spare time.,Do a lot in my spare time.,5,matched_exact_text
+H870,Do crazy things.,Do crazy things.,7,matched_exact_text
+H876,Do dangerous things.,Do dangerous things.,5,matched_exact_text
+H897,Do improper things.,Do improper things.,2,matched_exact_text
+X115,Do just enough work to get by.,Do just enough work to get by.,7,matched_exact_text
+H2014,Do more than what's expected of me.,Do more than what's expected of me.,4,matched_exact_text
+H4,Do most of the talking.,Do most of the talking.,1,matched_exact_text
+X235,Do not enjoy going to art museums.,Do not enjoy going to art museums.,6,matched_exact_text
+X243,Do not enjoy watching dance performances.,Do not enjoy watching dance performances.,5,matched_exact_text
+X272,Do not have a good imagination.,Do not have a good imagination.,7,matched_exact_text
+X86,Do not like art.,Do not like art.,6,matched_exact_text
+X144,Do not like concerts.,Do not like concerts.,6,matched_exact_text
+X45,Do not like poetry.,Do not like poetry.,10,matched_exact_text
+E104,Do not plan ahead.,Do not plan ahead.,1,matched_exact_text
+E112,Do not think about decisions.,Do not think about decisions.,1,matched_exact_text
+H497,Do the opposite of what is asked.,Do the opposite of what is asked.,3,matched_exact_text
+H1351,Do things according to a plan.,Do things according to a plan.,5,matched_exact_text
+H171,Do things at my own pace.,Do things at my own pace.,1,matched_exact_text
+H858,Do things at the last minute.,Do things at the last minute.,1,matched_exact_text
+H1013,Do things behind other people's backs.,Do things behind other people's backs.,1,matched_exact_text
+H250,Do things by the book.,Do things by the book.,8,matched_exact_text
+E24,Do things I later regret.,Do things that I later regret.,4,text_differs
+H1413,Do things in a half-way manner.,Do things in a half-way manner.,3,matched_exact_text
+H1350,Do things in a logical order.,Do things in a logical order.,2,matched_exact_text
+P419,Do things men traditionally do.,Do things that men traditionally do.,1,text_differs
+H366,Do things my own way.,Do things my own way.,1,matched_exact_text
+H710,Do things out of revenge.,Do things out of revenge.,2,matched_exact_text
+H691,Do things that others find strange.,Do things that others find strange.,5,matched_exact_text
+P385,Do too little work.,Do too little work.,2,matched_exact_text
+H893,Do unexpected things.,Do unexpected things.,4,matched_exact_text
+E109,Do unpleasant tasks immediately.,Do unpleasant tasks immediately.,2,matched_exact_text
+H1049,Do what others do.,Do what others do.,1,matched_exact_text
+H1028,Do what others want me to do.,Do what others want me to do.,1,matched_exact_text
+P481,Don't always practice what I preach.,Don't always practice what I preach.,1,matched_exact_text
+H838,Don't bother to make an effort.,Don't bother to make an effort.,1,matched_exact_text
+E63,Don't call people just to talk.,Don't call people just to talk.,1,matched_exact_text
+E85,Don't care about dressing nicely.,Don't care about dressing nicely.,4,matched_exact_text
+H575,Don't care about rules.,Don't care about rules.,2,matched_exact_text
+E134,Don't care what others think.,Don't care what others think.,4,matched_exact_text
+E60,Don't care what people think of me.,Don't care what people think of me.,1,matched_exact_text
+P486,Don't care whether I'm considered special.,Don't care whether I'm considered special.,1,matched_exact_text
+P488,Don't consider myself religious.,Don't consider myself religious.,2,matched_exact_text
+X185,Don't fall for sob-stories.,Don't fall for sob-stories.,1,matched_exact_text
+H572,Don't get excited about things.,Don't get excited about things.,1,matched_exact_text
+E143,Don't have a soft side.,Don't have a soft side.,2,matched_exact_text
+E57,Don't know why I do some of the things I do.,Don't know why I do some of the things I do.,6,matched_exact_text
+H368,Don't let others discourage me.,Don't let others discourage me.,1,matched_exact_text
+P361,Don't let others take credit for my work.,Don't let others take credit for my work.,1,matched_exact_text
+X119,Don't like action movies.,Don't like action movies.,3,matched_exact_text
+P384,Don't like being away from civilization.,Don't like being away from civilization.,1,matched_exact_text
+X99,Don't like crowded events.,Don't like crowded events.,6,matched_exact_text
+H910,Don't like the idea of change.,Don't like the idea of change.,5,matched_exact_text
+X68,Don't like to draw attention to myself.,Don't like to draw attention to myself.,10,matched_exact_text
+E53,Don't like to get dressed up.,Don't like to get dressed up.,2,matched_exact_text
+X103,Don't like to get involved in other people's problems.,Don't like to get involved in other people's problems.,2,matched_exact_text
+H1378,Don't like to ponder over things.,Don't like to ponder over things.,1,matched_exact_text
+X264,Don't like to travel.,Don't like to travel.,1,matched_exact_text
+H384,Don't lose my head.,Don't lose my head.,1,matched_exact_text
+X78,Don't mind being the center of attention.,Don't mind being the center of attention.,9,matched_exact_text
+E72,Don't mind eating alone.,Don't mind eating alone.,2,matched_exact_text
+H1423,Don't pay attention.,Don't pay attention.,3,matched_exact_text
+E179,Don't put a lot of thought into things.,Don't put a lot of thought into things.,1,matched_exact_text
+H854,Don't put my mind on the task at hand.,Don't put my mind on the task at hand.,2,matched_exact_text
+H1393,Don't see the consequences of things.,Don't see the consequences of things.,1,matched_exact_text
+H885,Don't see things through.,Don't see things through.,3,matched_exact_text
+X56,Don't talk a lot.,Don't talk a lot.,7,matched_exact_text
+H579,Don't think laws apply to me.,Don't think that laws apply to me.,2,text_differs
+H709,Don't tolerate critics.,Don't tolerate critics.,1,matched_exact_text
+E156,Don't understand people who get emotional.,Don't understand people who get emotional.,4,matched_exact_text
+H1438,Don't understand things.,Don't understand things.,4,matched_exact_text
+E150,Don't worry about things that have already happened.,Don't worry about things that have already happened.,5,matched_exact_text
+P392,Doubt the value of religion.,Doubt the value of religion.,1,matched_exact_text
+E4,Dwell on the past.,Dwell on the past.,1,matched_exact_text
+X274,Easily resist temptations.,Easily resist temptations.,5,matched_exact_text
+H61,Engage in discussions.,Engage in discussions.,1,matched_exact_text
+H2015,Enjoy being on the go.,Enjoy being on the go.,1,matched_exact_text
+H2016,Enjoy being part of a group.,,4,missing_from_catalog
+E56,Enjoy being part of a loud crowd.,Enjoy being part of a loud crowd.,5,matched_exact_text
+E35,Enjoy being reckless.,Enjoy being reckless.,9,matched_exact_text
+X161,Enjoy bringing people together.,Enjoy bringing people together.,3,matched_exact_text
+X229,Enjoy cartoons.,Enjoy cartoons.,1,matched_exact_text
+H1217,Enjoy contemplation.,,2,missing_from_catalog
+E23,Enjoy crude jokes.,Enjoy crude jokes.,3,matched_exact_text
+E47,Enjoy discussing movies and books with others.,Enjoy discussing movies and books with others.,4,matched_exact_text
+E133,Enjoy examining myself and my life.,Enjoy examining myself and my life.,4,matched_exact_text
+E90,Enjoy games of strategy.,Enjoy games of strategy.,2,matched_exact_text
+X166,Enjoy hearing new ideas.,Enjoy hearing new ideas.,4,matched_exact_text
+E83,Enjoy my privacy.,Enjoy my privacy.,2,matched_exact_text
+H2017,Enjoy my work.,Enjoy my work.,2,matched_exact_text
+E94,Enjoy silence.,Enjoy silence.,2,matched_exact_text
+X88,Enjoy spending time by myself.,Enjoy spending time by myself.,3,matched_exact_text
+X271,Enjoy teamwork.,Enjoy teamwork.,1,matched_exact_text
+X261,Enjoy the beauty of nature.,,2,missing_from_catalog
+E145,Enjoy thinking about things.,Enjoy thinking about things.,4,matched_exact_text
+E42,Enjoy thought-provoking movies.,Enjoy thought-provoking movies.,1,matched_exact_text
+X238,Enjoy wild flights of fantasy.,Enjoy wild flights of fantasy.,7,matched_exact_text
+H1388,Excel in nothing at all.,,1,missing_from_catalog
+H1174,Excel in what I do.,,4,missing_from_catalog
+H270,Expect dedicated work from others.,Expect dedicated work from others.,1,matched_exact_text
+H645,Expect things to fail.,Expect things to fail.,1,matched_exact_text
+X92,Experience my emotions intensely.,Experience my emotions intensely.,4,matched_exact_text
+X267,Experience very few emotional highs and lows.,Experience very few emotional highs and lows.,3,matched_exact_text
+H66,Express childlike joy.,Express childlike joy.,3,matched_exact_text
+H24,Express my affection physically.,Express my affection physically.,1,matched_exact_text
+A7,Express my happiness in a childlike manner.,Express my happiness in a childlike manner.,1,matched_exact_text
+H17,Express myself easily.,Express myself easily.,6,matched_exact_text
+H363,Face problems directly.,Face problems directly.,1,matched_exact_text
+H999,Fear for the worst.,Fear for the worst.,4,matched_exact_text
+H1,Feel at ease with people.,Feel at ease with people.,3,matched_exact_text
+H914,Feel attacked by others.,Feel attacked by others.,3,matched_exact_text
+X112,Feel comfortable around people.,Feel comfortable around people.,11,matched_exact_text
+X129,Feel comfortable with myself.,Feel comfortable with myself.,10,matched_exact_text
+H643,Feel crushed by setbacks.,Feel crushed by setbacks.,4,matched_exact_text
+H947,Feel desperate.,Feel desperate.,6,matched_exact_text
+E168,"Feel guilty when I say ""no.""","Feel guilty when I say ""no.""",1,matched_exact_text
+P354,Feel it's OK that some people don't like me.,Feel that it's OK that some people don't like me.,2,text_differs
+X244,Feel little concern for others.,Feel little concern for others.,5,matched_exact_text
+H2020,Feel lucky most of the time.,Feel lucky most of the time.,3,matched_exact_text
+A63,Feel other people's joy.,Feel other people's joy.,1,matched_exact_text
+E136,Feel others' emotions.,Feel others' emotions.,8,matched_exact_text
+H617,Feel short-changed in life.,Feel short-changed in life.,4,matched_exact_text
+P365,Feel spiritually connected to other people.,Feel spiritually connected to other people.,1,matched_exact_text
+E115,Feel sympathy for those who are worse off than myself.,Feel sympathy for those who are worse off than myself.,4,matched_exact_text
+H954,Feel that I'm unable to deal with things.,Feel that I'm unable to deal with things.,5,matched_exact_text
+E59,Feel that my interests change quickly.,Feel that my interests change quickly.,1,matched_exact_text
+X205,Feel that my life lacks direction.,Feel that my life lacks direction.,6,matched_exact_text
+E159,Feel that people have a hard time understanding me.,Feel that people have a hard time understanding me.,5,matched_exact_text
+X159,Feel that work is not an important part of my life.,Feel that work is not an important part of my life.,1,matched_exact_text
+H612,Feel threatened easily.,Feel threatened easily.,7,matched_exact_text
+H1116,Feel up to any task.,Feel up to any task.,2,matched_exact_text
+H1067,Find fault with everything.,Find fault with everything.,1,matched_exact_text
+A4,Find it difficult showing people that I care about them.,Find it difficult showing people that I care about them.,1,matched_exact_text
+A12,Find it difficult showing people that I'm angry with them.,Find it difficult showing people that I'm angry with them.,1,matched_exact_text
+H592,Find it difficult to approach others.,Find it difficult to approach others.,10,matched_exact_text
+H1171,Find it difficult to get down to work.,Find it difficult to get down to work.,7,matched_exact_text
+P461,Find it difficult to manipulate others.,Find it difficult to manipulate others.,2,matched_exact_text
+P407,Find it easy to manipulate others.,Find it easy to manipulate others.,2,matched_exact_text
+X210,Find it hard to forgive others.,Find it hard to forgive others.,6,matched_exact_text
+A76,Find it hard to stay in a bad mood if the people around me are happy.,Find it hard to stay in a bad mood if the people around me are happy.,1,matched_exact_text
+X174,Find political discussions interesting.,Find political discussions interesting.,3,matched_exact_text
+H251,Finish tasks quickly.,Finish tasks quickly.,1,matched_exact_text
+H254,Finish what I start.,Finish what I start.,2,matched_exact_text
+X179,Follow a schedule.,Follow a schedule.,3,matched_exact_text
+H319,Follow directions.,Follow directions.,2,matched_exact_text
+H315,Follow orders.,Follow orders.,1,matched_exact_text
+X146,Follow through on my commitments.,Follow through on my commitments.,2,matched_exact_text
+X196,Follow through with my plans.,Follow through with my plans.,4,matched_exact_text
+H1219,Formulate ideas clearly.,Formulate ideas clearly.,2,matched_exact_text
+H1404,Frequently drop things.,Frequently drop things.,1,matched_exact_text
+X194,Frequently forget to do things.,Frequently forget to do things.,1,matched_exact_text
+H332,Get a head start on others.,Get a head start on others.,1,matched_exact_text
+H754,Get angry easily.,,8,missing_from_catalog
+H1118,Get annoyed at the slightest provocation.,Get annoyed at the slightest provocation.,1,matched_exact_text
+H913,Get annoyed with others' behaviors.,Get annoyed with others' behaviors.,2,matched_exact_text
+H699,Get back at others.,Get back at others.,7,matched_exact_text
+H1188,Get bored easily.,Get bored easily.,1,matched_exact_text
+X120,Get caught up in my problems.,Get caught up in my problems.,5,matched_exact_text
+A71,Get caught up in the excitement when others are celebrating.,Get caught up in the excitement when others are celebrating.,1,matched_exact_text
+E119,Get chores done right away.,Get chores done right away.,10,matched_exact_text
+H855,Get confused easily.,Get confused easily.,2,matched_exact_text
+H711,Get even with others.,Get even with others.,2,matched_exact_text
+H5,Get excited by new ideas.,Get excited by new ideas.,2,matched_exact_text
+H859,Get fed up easily.,Get fed up easily.,1,matched_exact_text
+H759,Get furious.,Get furious.,2,matched_exact_text
+H761,Get irritated easily.,Get irritated easily.,7,matched_exact_text
+X223,Get lost in my dreams.,Get lost in my dreams.,1,matched_exact_text
+H1084,Get others to do my duties.,Get others to do my duties.,1,matched_exact_text
+H925,Get out of control.,Get out of control.,2,matched_exact_text
+H950,Get overwhelmed by emotions.,Get overwhelmed by emotions.,4,matched_exact_text
+E73,Get so involved with things that I forget the time.,Get so involved with things that I forget the time.,1,matched_exact_text
+X107,Get stressed out easily.,Get stressed out easily.,10,matched_exact_text
+H555,Get things done quickly.,Get things done quickly.,3,matched_exact_text
+H517,Get to work at once.,,5,missing_from_catalog
+X95,Get upset easily.,Get upset easily.,8,matched_exact_text
+H424,Give in to no one.,Give in to no one.,1,matched_exact_text
+H1144,Give up easily.,,4,missing_from_catalog
+H400,Go my own way.,Go my own way.,2,matched_exact_text
+X133,Go on binges.,Go on binges.,2,matched_exact_text
+H1179,Go out of my way for others.,Go out of my way for others.,1,matched_exact_text
+H365,Go straight for the goal.,Go straight for the goal.,3,matched_exact_text
+H1133,Grumble about things.,Grumble about things.,3,matched_exact_text
+P458,Guide my life using religious scriptures.,Guide my life using religious scriptures.,1,matched_exact_text
+H1183,Habitually blow my chances.,Habitually blow my chances.,2,matched_exact_text
+H1354,Handle tasks smoothly.,Handle tasks smoothly.,3,matched_exact_text
+H627,Hang around doing nothing.,Hang around doing nothing.,3,matched_exact_text
+E33,Hang up the phone on people.,Hang up the phone on people.,1,matched_exact_text
+P434,Hate being the center of attention.,Hate being the center of attention.,1,matched_exact_text
+H304,Hate surprises.,,1,missing_from_catalog
+E31,Hate to seem pushy.,Hate to seem pushy.,4,matched_exact_text
+H639,Have a dark outlook on the future.,Have a dark outlook on the future.,2,matched_exact_text
+H22,Have a good word for everyone.,Have a good word for everyone.,7,matched_exact_text
+H738,Have a high opinion of myself.,Have a high opinion of myself.,1,matched_exact_text
+H1094,Have a lot of fun.,Have a lot of fun.,5,matched_exact_text
+H646,Have a low opinion of myself.,,5,missing_from_catalog
+P432,Have a natural talent for influencing people.,Have a natural talent for influencing people.,3,matched_exact_text
+H581,Have a point of view all my own.,Have a point of view all my own.,1,matched_exact_text
+X28,Have a poor vocabulary.,Have a poor vocabulary.,6,matched_exact_text
+H1276,Have a rich vocabulary.,,10,missing_from_catalog
+H917,Have a sharp tongue.,Have a sharp tongue.,5,matched_exact_text
+P477,Have a slow pace to my life.,Have a slow pace to my life.,3,matched_exact_text
+X177,Have a soft heart.,Have a soft heart.,4,matched_exact_text
+P445,Have a strong need for power.,Have a strong need for power.,1,matched_exact_text
+X14,Have a vivid imagination.,Have a vivid imagination.,9,matched_exact_text
+P455,Have already gotten more than I deserve.,Have already gotten more than I deserve.,1,matched_exact_text
+H1356,Have an eye for detail.,Have an eye for detail.,4,matched_exact_text
+H956,Have crying fits.,Have crying fits.,1,matched_exact_text
+E81,Have days when I'm mad at the world.,Have days when I'm mad at the world.,4,matched_exact_text
+X97,Have difficulty expressing my feelings.,Have difficulty expressing my feelings.,4,matched_exact_text
+H1382,Have difficulty imagining things.,,6,missing_from_catalog
+A132,Have difficulty showing affection.,Have difficulty showing affection.,1,matched_exact_text
+H621,Have difficulty starting tasks.,Have difficulty starting tasks.,3,matched_exact_text
+X176,Have difficulty understanding abstract ideas.,Have difficulty understanding abstract ideas.,7,matched_exact_text
+H1313,Have excellent ideas.,Have excellent ideas.,6,matched_exact_text
+P374,Have extra time on my hands.,Have extra time on my hands.,1,matched_exact_text
+E92,Have frequent mood swings.,Have frequent mood swings.,11,matched_exact_text
+A51,Have little sympathy for the unemployed.,Have little sympathy for the unemployed.,1,matched_exact_text
+H1032,Have little to contribute.,Have little to contribute.,2,matched_exact_text
+H1039,Have little to say.,Have little to say.,11,matched_exact_text
+P413,Have never engaged in gossip.,Have never engaged in gossip.,1,matched_exact_text
+E169,Have no sympathy for criminals.,Have no sympathy for criminals.,4,matched_exact_text
+H1259,Have read a lot.,Have read a lot.,1,matched_exact_text
+P478,Have some bad habits.,Have some bad habits.,1,matched_exact_text
+P356,Have sometimes had to tell a lie.,Have sometimes had to tell a lie.,1,matched_exact_text
+P450,Have time for play and relaxation.,Have time for play and relaxation.,1,matched_exact_text
+P448,Have too many things to do.,Have too many things to do.,1,matched_exact_text
+H1331,Hide my real intentions.,Hide my real intentions.,1,matched_exact_text
+X217,Hold a grudge.,Hold a grudge.,8,matched_exact_text
+H679,Hold back my opinions.,Hold back my opinions.,2,matched_exact_text
+A79,Hug my close friends.,Hug my close friends.,1,matched_exact_text
+H1125,Hurt people.,Hurt people.,2,matched_exact_text
+H721,Impose my will on others.,Impose my will on others.,2,matched_exact_text
+H1119,Indulge in my fantasies.,,1,missing_from_catalog
+H225,Inquire about others' well-being.,Inquire about others' well-being.,3,matched_exact_text
+H1103,Insult people.,Insult people.,5,matched_exact_text
+H725,Interfere in other people's business.,Interfere in other people's business.,1,matched_exact_text
+H473,Investigate all possibilities.,Investigate all possibilities.,1,matched_exact_text
+H1106,Involve others in what I am doing.,Involve others in what I am doing.,1,matched_exact_text
+H86,Joke around a lot.,Joke around a lot.,3,matched_exact_text
+X252,Judge myself more harshly than others do.,Judge myself more harshly than others do.,1,matched_exact_text
+E69,Judge people by their appearance.,Judge people by their appearance.,2,matched_exact_text
+E46,Jump into things without thinking.,Jump into things without thinking.,6,matched_exact_text
+P379,Just know that I will be a success.,Just know that I will be a success.,1,matched_exact_text
+H380,Keep a cool head.,Keep a cool head.,1,matched_exact_text
+H275,Keep a sharp eye on others' work.,Keep a sharp eye on others' work.,1,matched_exact_text
+H1273,Keep improving myself.,Keep improving myself.,2,matched_exact_text
+H154,Keep in the background.,,10,missing_from_catalog
+E20,Keep my checkbook balanced.,Keep my checkbook balanced.,1,matched_exact_text
+X191,Keep my cool.,Keep my cool.,4,matched_exact_text
+H381,Keep my emotions under control.,Keep my emotions under control.,1,matched_exact_text
+A130,"Keep my feelings to myself, regardless of how scared I am.","Keep my feelings to myself, regardless of how scared I am.",1,matched_exact_text
+A10,"Keep my feelings to myself, regardless of how unhappy I am.","Keep my feelings to myself, regardless of how unhappy I am.",1,matched_exact_text
+P416,Keep my hair fashionable.,Keep my hair fashionable.,1,matched_exact_text
+A84,Keep my happy feelings to myself.,Keep my happy feelings to myself.,1,matched_exact_text
+H149,Keep my promises.,,2,missing_from_catalog
+H588,Keep my thoughts to myself.,Keep my thoughts to myself.,2,matched_exact_text
+H314,Keep myself well-groomed.,Keep myself well-groomed.,4,matched_exact_text
+H704,Keep others at a distance.,Keep others at a distance.,9,matched_exact_text
+H1022,Keep up an appearance.,Keep up an appearance.,1,matched_exact_text
+H1309,Know how things work.,Know how things work.,3,matched_exact_text
+H1336,Know how to apply my knowledge.,Know how to apply my knowledge.,3,matched_exact_text
+H1110,Know how to captivate people.,Know how to captivate people.,4,matched_exact_text
+H173,Know how to comfort others.,Know how to comfort others.,4,matched_exact_text
+H1156,Know how to convince others.,Know how to convince others.,1,matched_exact_text
+H1281,Know how to cope.,,2,missing_from_catalog
+H1185,Know how to enjoy myself.,Know how to enjoy myself.,2,matched_exact_text
+H1327,Know how to get around the rules.,Know how to get around the rules.,6,matched_exact_text
+H1333,Know how to get things done.,Know how to get things done.,1,matched_exact_text
+H403,Know immediately what to do.,Know immediately what to do.,2,matched_exact_text
+H873,Know no limits.,Know no limits.,2,matched_exact_text
+X182,Know that anyone who tries can get a job.,Know that anyone who tries can get a job.,1,matched_exact_text
+X234,Know that I am not a special person.,Know that I am not a special person.,3,matched_exact_text
+H1267,Know the answers to many questions.,Know the answers to many questions.,4,matched_exact_text
+H328,Know what I want.,Know what I want.,2,matched_exact_text
+P346,Lack the talent for influencing people.,Lack the talent for influencing people.,3,matched_exact_text
+H12,Laugh aloud.,Laugh aloud.,1,matched_exact_text
+H1178,Laugh at others.,Laugh at others.,1,matched_exact_text
+H537,Laugh at the slightest provocation.,Laugh at the slightest provocation.,1,matched_exact_text
+H23,Laugh my way through life.,Laugh my way through life.,2,matched_exact_text
+A5,Laugh out loud if something is funny.,Laugh out loud if something is funny.,1,matched_exact_text
+H782,Lay down the law to others.,Lay down the law to others.,2,matched_exact_text
+H1278,Learn quickly.,Learn quickly.,2,matched_exact_text
+H822,Leave a mess in my room.,,7,missing_from_catalog
+H823,Leave my belongings around.,Leave my belongings around.,7,matched_exact_text
+H625,Leave my work undone.,Leave my work undone.,1,matched_exact_text
+H928,Leave things unfinished.,Leave things unfinished.,2,matched_exact_text
+H931,Let my attention wander off.,Let my attention wander off.,1,matched_exact_text
+H1047,Let myself be directed by others.,Let myself be directed by others.,2,matched_exact_text
+H1026,Let myself be pushed around.,Let myself be pushed around.,2,matched_exact_text
+H1030,Let myself be used.,Let myself be used.,2,matched_exact_text
+H81,Let myself go.,Let myself go.,3,matched_exact_text
+P421,Let other people take the credit for my work.,Let other people take the credit for my work.,1,matched_exact_text
+H970,Let others determine my choices.,Let others determine my choices.,2,matched_exact_text
+H1087,Let others down.,Let others down.,1,matched_exact_text
+H162,Let others finish what they are saying.,Let others finish what they are saying.,1,matched_exact_text
+H964,Let others make the decisions.,Let others make the decisions.,4,matched_exact_text
+H879,Let people pull my leg.,Let people pull my leg.,1,matched_exact_text
+P399,Let people push me around to help them feel important.,Let people push me around to help them feel important.,1,matched_exact_text
+E84,Let things proceed at their own pace.,Let things proceed at their own pace.,1,matched_exact_text
+X226,Like a leisurely lifestyle.,Like a leisurely lifestyle.,1,matched_exact_text
+E167,Like harmony in my life.,Like harmony in my life.,2,matched_exact_text
+P402,Like having authority over others.,Like having authority over others.,1,matched_exact_text
+X81,Like music.,Like music.,4,matched_exact_text
+X118,Like order.,Like order.,8,matched_exact_text
+E122,Like to act on a whim.,Like to act on a whim.,6,matched_exact_text
+H2023,Like to amuse others.,Like to amuse others.,3,matched_exact_text
+H1150,Like to attract attention.,Like to attract attention.,4,matched_exact_text
+H1092,Like to be alone.,Like to be alone.,2,matched_exact_text
+H188,Like to be of service to others.,Like to be of service to others.,3,matched_exact_text
+H441,Like to begin new things.,,2,missing_from_catalog
+H109,Like to do things for others.,Like to do things for others.,1,matched_exact_text
+H301,Like to follow a regular schedule.,Like to follow a regular schedule.,1,matched_exact_text
+E163,Like to get lost in thought.,Like to get lost in thought.,5,matched_exact_text
+E68,Like to gossip.,Like to gossip.,1,matched_exact_text
+E67,Like to know how things work.,Like to know how things work.,1,matched_exact_text
+H2026,Like to laugh out loud.,Like to laugh out loud.,1,matched_exact_text
+H1161,Like to organize things.,Like to organize things.,1,matched_exact_text
+X171,Like to plan ahead.,Like to plan ahead.,2,matched_exact_text
+H195,Like to please others.,Like to please others.,1,matched_exact_text
+H2027,Like to read.,Like to read.,5,matched_exact_text
+H668,Like to sleep on things before acting.,Like to sleep on things before acting.,1,matched_exact_text
+X201,Like to solve complex problems.,Like to solve complex problems.,6,matched_exact_text
+X254,Like to stand during the national anthem.,Like to stand during the national anthem.,6,matched_exact_text
+E113,Like to take it easy.,Like to take it easy.,1,matched_exact_text
+X111,Like to take my time.,Like to take my time.,1,matched_exact_text
+H244,Like to tidy up.,,5,missing_from_catalog
+X104,Like to visit new places.,Like to visit new places.,3,matched_exact_text
+A1,Like to watch children open presents.,Like to watch children open presents.,1,matched_exact_text
+X193,Like to watch figure skating.,Like to watch figure skating.,1,matched_exact_text
+H456,Like variety.,Like variety.,1,matched_exact_text
+H378,Listen to my brain rather than my heart.,Listen to my brain rather than my heart.,2,matched_exact_text
+H153,Listen to my conscience.,,3,missing_from_catalog
+A15,Listen to my feelings when making important decisions.,Listen to my feelings when making important decisions.,1,matched_exact_text
+X199,Listen to my heart rather than my brain.,Listen to my heart rather than my brain.,2,matched_exact_text
+H659,Live in a world of my own.,Live in a world of my own.,3,matched_exact_text
+H42,Look at the bright side of life.,Look at the bright side of life.,2,matched_exact_text
+H372,Look at the facts.,Look at the facts.,2,matched_exact_text
+H435,Look down on any weakness.,Look down on any weakness.,4,matched_exact_text
+H1136,Look down on others.,,2,missing_from_catalog
+E175,Look for hidden meanings in things.,Look for hidden meanings in things.,4,matched_exact_text
+H755,Lose my temper.,Lose my temper.,5,matched_exact_text
+H453,Love a good fight.,Love a good fight.,2,matched_exact_text
+H67,Love action.,Love action.,2,matched_exact_text
+H1244,Love beautiful things.,,1,missing_from_catalog
+X73,Love children.,Love children.,2,matched_exact_text
+X2,Love children's movies.,Love children's movies.,2,matched_exact_text
+H438,Love excitement.,,3,missing_from_catalog
+X140,Love flowers.,Love flowers.,5,matched_exact_text
+H78,Love large parties.,,5,missing_from_catalog
+H33,Love life.,Love life.,6,matched_exact_text
+H309,Love order and regularity.,Love order and regularity.,5,matched_exact_text
+E55,Love surprise parties.,Love surprise parties.,3,matched_exact_text
+P401,Love to be complimented.,Love to be complimented.,1,matched_exact_text
+H1095,Love to chat.,Love to chat.,3,matched_exact_text
+H694,Love to come up with objections.,Love to come up with objections.,2,matched_exact_text
+X71,Love to daydream.,Love to daydream.,3,matched_exact_text
+H2029,Love to eat.,,1,missing_from_catalog
+H1108,Love to help others.,Love to help others.,2,matched_exact_text
+H1265,Love to learn new things.,Love to learn new things.,2,matched_exact_text
+X211,Love to read challenging material.,Love to read challenging material.,8,matched_exact_text
+H1210,Love to reflect on things.,Love to reflect on things.,2,matched_exact_text
+X225,Love to think up new ways of doing things.,Love to think up new ways of doing things.,6,matched_exact_text
+H531,Make a lot of noise.,Make a lot of noise.,2,matched_exact_text
+H1467,Make a mess of things.,Make a mess of things.,6,matched_exact_text
+H1245,Make beautiful things.,Make beautiful things.,2,matched_exact_text
+A113,"Make decisions based on facts, not feelings.","Make decisions based on facts, not feelings.",1,matched_exact_text
+H397,Make decisions quickly.,Make decisions quickly.,1,matched_exact_text
+H2030,Make demands on others.,Make demands on others.,2,matched_exact_text
+H714,Make enemies.,,2,missing_from_catalog
+H29,Make friends easily.,Make friends easily.,11,matched_exact_text
+H1358,Make insightful remarks.,Make insightful remarks.,2,matched_exact_text
+H7,Make jokes.,Make jokes.,1,matched_exact_text
+H535,Make myself the center of attention.,Make myself the center of attention.,4,matched_exact_text
+H26,Make others feel good.,Make others feel good.,3,matched_exact_text
+H107,Make people feel at ease.,Make people feel at ease.,6,matched_exact_text
+H607,Make people feel uncomfortable.,Make people feel uncomfortable.,1,matched_exact_text
+H30,Make people feel welcome.,Make people feel welcome.,3,matched_exact_text
+X263,Make plans and stick to them.,Make plans and stick to them.,6,matched_exact_text
+H853,Make rash decisions.,Make rash decisions.,6,matched_exact_text
+H377,Make well-considered decisions.,Make well-considered decisions.,1,matched_exact_text
+H326,Meet challenges.,Meet challenges.,2,matched_exact_text
+H896,Mess things up.,Mess things up.,5,matched_exact_text
+H1395,Misjudge situations.,Misjudge situations.,1,matched_exact_text
+H1182,Misrepresent the facts.,Misrepresent the facts.,1,matched_exact_text
+H785,Misuse power.,Misuse power.,1,matched_exact_text
+E87,Need a creative outlet.,Need a creative outlet.,2,matched_exact_text
+H1448,Need a lot of time to do things.,Need a lot of time to do things.,1,matched_exact_text
+H969,Need a push to get started.,Need a push to get started.,6,matched_exact_text
+H995,Need protection.,Need protection.,1,matched_exact_text
+H980,Need reassurance.,Need reassurance.,2,matched_exact_text
+H974,Need the approval of others.,Need the approval of others.,4,matched_exact_text
+H1311,Need things explained only once.,Need things explained only once.,3,matched_exact_text
+E130,Need to understand my motives.,Need to understand my motives.,1,matched_exact_text
+H1189,Neglect my duties.,Neglect my duties.,2,matched_exact_text
+X57,Never abuse my credit.,Never abuse my credit.,1,matched_exact_text
+H1042,Never challenge things.,Never challenge things.,3,matched_exact_text
+X102,Never give up hope.,Never give up hope.,2,matched_exact_text
+H556,Never give up.,Never give up.,2,matched_exact_text
+X216,Never spend more than I can afford.,Never spend more than I can afford.,4,matched_exact_text
+E30,Never splurge.,Never splurge.,3,matched_exact_text
+H536,Never stop talking.,Never stop talking.,1,matched_exact_text
+A134,Notice my emotions.,Notice my emotions.,1,matched_exact_text
+H494,Obstruct others' plans.,Obstruct others' plans.,3,matched_exact_text
+X145,Often eat too much.,Often eat too much.,2,matched_exact_text
+H1172,Often express doubts.,Often express doubts.,2,matched_exact_text
+X74,Often feel blue.,Often feel blue.,12,matched_exact_text
+H909,Often feel uncomfortable around others.,Often feel uncomfortable around others.,10,matched_exact_text
+X82,Often forget to put things back in their proper place.,Often forget to put things back in their proper place.,6,matched_exact_text
+X183,Often ignore my feelings.,Often ignore my feelings.,1,matched_exact_text
+H523,Often make a fuss.,Often make a fuss.,1,matched_exact_text
+E66,Often make last-minute plans.,Often make last-minute plans.,3,matched_exact_text
+H966,Often need help.,Often need help.,1,matched_exact_text
+A142,Often stop to analyze how I'm feeling.,Often stop to analyze how I'm feeling.,1,matched_exact_text
+H656,Only feel comfortable with friends.,Only feel comfortable with friends.,4,matched_exact_text
+H1475,Only talk about my own interests.,Only talk about my own interests.,1,matched_exact_text
+H498,Oppose authority.,Oppose authority.,6,matched_exact_text
+H743,Overestimate my achievements.,Overestimate my achievements.,1,matched_exact_text
+X168,Overuse my credit.,Overuse my credit.,2,matched_exact_text
+H948,Panic easily.,,9,missing_from_catalog
+A116,Pay a lot of attention to my feelings.,Pay a lot of attention to my feelings.,1,matched_exact_text
+H1362,Pay attention to details.,,7,missing_from_catalog
+X127,Pay my bills on time.,Pay my bills on time.,1,matched_exact_text
+H834,Pay no attention to my appearance.,Pay no attention to my appearance.,3,matched_exact_text
+A69,Plan my life based on how I feel.,Plan my life based on how I feel.,1,matched_exact_text
+A97,Plan my life logically.,Plan my life logically.,1,matched_exact_text
+H98,Play tricks on others.,Play tricks on others.,2,matched_exact_text
+H69,Plunge into tasks with all my heart.,Plunge into tasks with all my heart.,4,matched_exact_text
+H1180,Postpone decisions.,Postpone decisions.,2,matched_exact_text
+X106,Prefer going to movies to watching videos at home.,Prefer going to movies to watching videos at home.,1,matched_exact_text
+H587,Prefer to be alone.,Prefer to be alone.,3,matched_exact_text
+X77,Prefer to deal with strangers in a formal manner.,Prefer to deal with strangers in a formal manner.,1,matched_exact_text
+H682,Prefer to do things by myself.,Prefer to do things by myself.,2,matched_exact_text
+X30,Prefer to stick with things that I know.,Prefer to stick with things that I know.,5,matched_exact_text
+X204,Prefer variety to routine.,Prefer variety to routine.,6,matched_exact_text
+X113,Pretend to be concerned for others.,Pretend to be concerned for others.,3,matched_exact_text
+E40,Purchase only practical things.,Purchase only practical things.,1,matched_exact_text
+H1237,Put a new perspective on things.,Put a new perspective on things.,1,matched_exact_text
+H1082,Put down others' proposals.,Put down others' proposals.,2,matched_exact_text
+X167,Put little time and effort into my work.,Put little time and effort into my work.,4,matched_exact_text
+E132,Put off unpleasant tasks.,Put off unpleasant tasks.,5,matched_exact_text
+P491,Put on a show to impress people.,Put on a show to impress people.,1,matched_exact_text
+H774,Put people under pressure.,Put people under pressure.,4,matched_exact_text
+H1033,Put up with anything.,Put up with anything.,1,matched_exact_text
+H245,Put work above pleasure.,Put work above pleasure.,1,matched_exact_text
+X224,Question my ability to do my work properly.,Question my ability to do my work properly.,1,matched_exact_text
+H140,Quickly forget disagreements.,Quickly forget disagreements.,1,matched_exact_text
+H1307,Quickly get the idea of things.,Quickly get the idea of things.,1,matched_exact_text
+H60,Quickly recognize possibilities.,Quickly recognize possibilities.,2,matched_exact_text
+H471,Quickly think up new ideas.,Quickly think up new ideas.,2,matched_exact_text
+H32,Radiate joy.,,4,missing_from_catalog
+A106,Rarely analyze my emotions.,Rarely analyze my emotions.,1,matched_exact_text
+E120,Rarely complain.,Rarely complain.,5,matched_exact_text
+A56,Rarely cry during sad movies.,Rarely cry during sad movies.,1,matched_exact_text
+A13,Rarely get caught up in the excitement.,Rarely get caught up in the excitement.,1,matched_exact_text
+X265,Rarely get irritated.,Rarely get irritated.,10,matched_exact_text
+E77,Rarely look for a deeper meaning in things.,Rarely look for a deeper meaning in things.,8,matched_exact_text
+E99,Rarely lose my composure.,Rarely lose my composure.,2,matched_exact_text
+X10,Rarely notice my emotional reactions.,Rarely notice my emotional reactions.,4,matched_exact_text
+X181,Rarely overindulge.,Rarely overindulge.,6,matched_exact_text
+A66,Rarely show my anger.,Rarely show my anger.,1,matched_exact_text
+H672,Rarely smile.,Rarely smile.,2,matched_exact_text
+A87,Rarely think about how I feel.,Rarely think about how I feel.,1,matched_exact_text
+H802,React intensely.,React intensely.,2,matched_exact_text
+H1324,React quickly.,React quickly.,1,matched_exact_text
+H631,React slowly.,React slowly.,1,matched_exact_text
+H2032,Read a lot.,Read a lot.,1,matched_exact_text
+H2033,Read quickly.,Read quickly.,3,matched_exact_text
+H2034,Read slowly.,Read slowly.,2,matched_exact_text
+H44,Readily overcome setbacks.,Readily overcome setbacks.,6,matched_exact_text
+H1223,Reason logically.,Reason logically.,1,matched_exact_text
+H1120,Reassure others.,Reassure others.,3,matched_exact_text
+H1218,Reflect on things before acting.,,2,missing_from_catalog
+A128,Remain calm during emergencies.,Remain calm during emergencies.,1,matched_exact_text
+X79,Remain calm under pressure.,Remain calm under pressure.,7,matched_exact_text
+E50,Remember my friends' birthdays.,Remember my friends' birthdays.,2,matched_exact_text
+E45,Resist authority.,Resist authority.,4,matched_exact_text
+H296,Respect authority.,Respect authority.,6,matched_exact_text
+H159,Respect others' feelings.,Respect others’ feelings.,1,text_differs
+H105,Respect others.,Respect others.,3,matched_exact_text
+H174,Respect the opinions of others.,Respect the opinions of others.,2,matched_exact_text
+H1304,Respect the privacy of others.,Respect the privacy of others.,1,matched_exact_text
+H649,Retreat from others.,Retreat from others.,3,matched_exact_text
+H158,Return borrowed items.,Return borrowed items.,1,matched_exact_text
+E80,Return extra change when a cashier makes a mistake.,Return extra change when a cashier makes a mistake.,3,matched_exact_text
+H601,Reveal little about myself.,Reveal little about myself.,3,matched_exact_text
+H862,Rush into things.,,3,missing_from_catalog
+H404,Sail my own course.,Sail my own course.,1,matched_exact_text
+H82,Say inappropriate things.,Say inappropriate things.,2,matched_exact_text
+H584,Say little.,Say little.,1,matched_exact_text
+H1386,Say nothing new.,Say nothing new.,1,matched_exact_text
+H336,Say what I think.,Say what I think.,1,matched_exact_text
+H1328,Scheme against others.,Scheme against others.,2,matched_exact_text
+E105,See beauty in things that others might not notice.,See beauty in things that others might not notice.,5,matched_exact_text
+H633,See difficulties everywhere.,See difficulties everywhere.,1,matched_exact_text
+H1009,See events as unavoidable.,See events as unavoidable.,1,matched_exact_text
+P439,See myself as a good leader.,See myself as a good leader.,2,matched_exact_text
+H791,See other people as my competitors.,See other people as my competitors.,2,matched_exact_text
+H215,See that rules are observed.,See that rules are observed.,2,matched_exact_text
+H1249,See the humor in situations.,See the humor in situations.,1,matched_exact_text
+H446,Seek adventure.,Seek adventure.,7,matched_exact_text
+H720,Seek conflict.,Seek conflict.,1,matched_exact_text
+H894,Seek danger.,Seek danger.,7,matched_exact_text
+H1214,Seek explanations of things.,Seek explanations of things.,2,matched_exact_text
+H602,Seek quiet.,Seek quiet.,4,matched_exact_text
+H747,Seek status.,Seek status.,2,matched_exact_text
+H961,Seek support.,Seek support.,2,matched_exact_text
+H773,Seek to influence others.,Seek to influence others.,2,matched_exact_text
+X135,Seldom daydream.,Seldom daydream.,3,matched_exact_text
+X156,Seldom feel blue.,Seldom feel blue.,12,matched_exact_text
+X29,Seldom get emotional.,Seldom get emotional.,4,matched_exact_text
+X175,Seldom get lost in thought.,Seldom get lost in thought.,5,matched_exact_text
+X231,Seldom get mad.,Seldom get mad.,9,matched_exact_text
+X137,Seldom joke around.,Seldom joke around.,5,matched_exact_text
+E89,Seldom notice details.,Seldom notice details.,1,matched_exact_text
+X58,Seldom read the comics.,Seldom read the comics.,1,matched_exact_text
+X90,Seldom take offense.,Seldom take offense.,3,matched_exact_text
+X247,Seldom toot my own horn.,Seldom toot my own horn.,1,matched_exact_text
+H1074,Sense others' wishes.,Sense others' wishes.,1,matched_exact_text
+E140,Set high standards for myself and others.,Set high standards for myself and others.,3,matched_exact_text
+H1140,Shirk my duties.,,4,missing_from_catalog
+H1192,Shoot my mouth off.,Shoot my mouth off.,2,matched_exact_text
+A3,Shout or scream when I'm angry.,Shout or scream when I'm angry.,1,matched_exact_text
+H1284,Show a mastery of language.,Show a mastery of language.,4,matched_exact_text
+A54,Show my fear.,Show my fear.,1,matched_exact_text
+A139,Show my feelings when I'm happy.,Show my feelings when I’m happy.,1,text_differs
+H3,Show my feelings.,,3,missing_from_catalog
+H557,Show my gratitude.,Show my gratitude.,3,matched_exact_text
+A101,Show my sadness.,Show my sadness.,1,matched_exact_text
+H1439,Skip difficult words while reading.,Skip difficult words while reading.,4,matched_exact_text
+H1085,Snap at people.,Snap at people.,4,matched_exact_text
+A48,Sometimes laugh out loud when reading or watching TV.,Sometimes laugh out loud when reading or watching TV.,1,matched_exact_text
+H1124,Speak ill of others.,Speak ill of others.,2,matched_exact_text
+H527,Speak loudly.,Speak loudly.,1,matched_exact_text
+H548,Speak softly.,Speak softly.,2,matched_exact_text
+H2039,Spend a lot of time reading.,Spend a lot of time reading.,2,matched_exact_text
+E75,Spend more money than I have.,Spend more money than I have.,2,matched_exact_text
+X114,Spend time reflecting on things.,Spend time reflecting on things.,4,matched_exact_text
+E114,Spend time thinking about past mistakes.,Spend time thinking about past mistakes.,2,matched_exact_text
+H410,Stand behind my actions.,Stand behind my actions.,1,matched_exact_text
+H16,Start conversations.,Start conversations.,6,matched_exact_text
+H511,Start tasks right away.,Start tasks right away.,2,matched_exact_text
+E91,Stay in touch with old acquaintances.,Stay in touch with old acquaintances.,1,matched_exact_text
+H367,Stick to my chosen path.,Stick to my chosen path.,2,matched_exact_text
+H294,Stick to the rules.,Stick to the rules.,7,matched_exact_text
+H1077,Stick up for myself.,Stick up for myself.,1,matched_exact_text
+H1205,Stumble over my words.,Stumble over my words.,1,matched_exact_text
+H924,Suddenly lose interest.,Suddenly lose interest.,1,matched_exact_text
+H988,Suffer from others' sorrows.,,6,missing_from_catalog
+H604,Suspect hidden motives in others.,Suspect hidden motives in others.,8,matched_exact_text
+A80,Suspect that my facial expressions give me away when I feel sad.,Suspect that my facial expressions give me away when I feel sad.,1,matched_exact_text
+H690,Swim against the current.,Swim against the current.,2,matched_exact_text
+H1130,Sympathize with others' feelings.,Sympathize with others' feelings.,6,matched_exact_text
+X259,Sympathize with the homeless.,Sympathize with the homeless.,6,matched_exact_text
+H427,Take advantage of others.,,2,missing_from_catalog
+H1129,Take an interest in other people's lives.,Take an interest in other people's lives.,2,matched_exact_text
+H412,Take care of my own affairs.,Take care of my own affairs.,1,matched_exact_text
+H334,Take charge.,,9,missing_from_catalog
+H325,Take control of things.,Take control of things.,4,matched_exact_text
+H1090,Take deviant positions.,Take deviant positions.,1,matched_exact_text
+H243,Take good care of my belongings.,Take good care of my belongings.,1,matched_exact_text
+X262,Take in stray animals.,Take in stray animals.,1,matched_exact_text
+H918,Take no time for others.,,2,missing_from_catalog
+H920,Take offense easily.,Take offense easily.,3,matched_exact_text
+H183,Take others' interests into account.,Take others' interests into account.,2,matched_exact_text
+H892,Take precautions.,Take precautions.,2,matched_exact_text
+H864,Take risks.,Take risks.,4,matched_exact_text
+H836,Take tasks too lightly.,Take tasks too lightly.,1,matched_exact_text
+H64,Take the initiative.,Take the initiative.,2,matched_exact_text
+E144,Take things as they come.,Take things as they come.,6,matched_exact_text
+H160,Take time out for others.,Take time out for others.,4,matched_exact_text
+H663,Take time to reflect on things.,Take time to reflect on things.,1,matched_exact_text
+H62,Talk about my worries.,Talk about my worries.,2,matched_exact_text
+E98,Talk even when I know I shouldn't.,Talk even when I know I shouldn't.,1,matched_exact_text
+H718,Talk mainly about myself.,Talk mainly about myself.,1,matched_exact_text
+X83,Talk to a lot of different people at parties.,Talk to a lot of different people at parties.,11,matched_exact_text
+H1138,Talk too much.,Talk too much.,1,matched_exact_text
+H748,Tell tall stories about myself.,Tell tall stories about myself.,1,matched_exact_text
+H145,Tell the truth.,Tell the truth.,1,matched_exact_text
+E125,Tend to analyze things.,Tend to analyze things.,3,matched_exact_text
+E52,Tend to dislike impulsive people.,Tend to dislike impulsive people.,1,matched_exact_text
+E121,Tend to dislike soft-hearted people.,Tend to dislike soft-hearted people.,3,matched_exact_text
+E151,Tend to feel the same every day.,Tend to feel the same every day.,1,matched_exact_text
+E101,Tend to think about something for hours.,Tend to think about something for hours.,1,matched_exact_text
+X126,Tend to vote for conservative political candidates.,Tend to vote for conservative political candidates.,6,matched_exact_text
+X218,Tend to vote for liberal political candidates.,Tend to vote for liberal political candidates.,6,matched_exact_text
+A33,Think about the causes of my emotions.,Think about the causes of my emotions.,1,matched_exact_text
+H1256,Think ahead.,Think ahead.,1,matched_exact_text
+H1212,Think deeply about things.,Think deeply about things.,1,matched_exact_text
+H2043,Think highly of myself.,Think highly of myself.,4,matched_exact_text
+H126,Think of others first.,Think of others first.,3,matched_exact_text
+H1287,Think quickly.,Think quickly.,2,matched_exact_text
+H43,Think that all will be well.,Think that all will be well.,1,matched_exact_text
+H723,Think too highly of myself.,Think too highly of myself.,1,matched_exact_text
+H213,Think twice before doing something.,Think twice before doing something.,1,matched_exact_text
+H472,Throw a new light on the situation.,Throw a new light on the situation.,1,matched_exact_text
+H1170,Tolerate a lot from others.,Tolerate a lot from others.,1,matched_exact_text
+H186,Treat all people equally.,,1,missing_from_catalog
+H792,Treat people as inferiors.,Treat people as inferiors.,4,matched_exact_text
+H113,Trust others.,,7,missing_from_catalog
+E157,Trust what people say.,Trust what people say.,7,matched_exact_text
+E166,Try not to think about the needy.,Try not to think about the needy.,5,matched_exact_text
+H1269,Try out new things.,Try out new things.,2,matched_exact_text
+E171,Try to avoid complex people.,Try to avoid complex people.,8,matched_exact_text
+H899,Try to do too difficult things.,Try to do too difficult things.,2,matched_exact_text
+E173,Try to examine myself objectively.,Try to examine myself objectively.,2,matched_exact_text
+X150,Try to follow the rules.,Try to follow the rules.,6,matched_exact_text
+H1072,Try to fool others.,Try to fool others.,1,matched_exact_text
+E126,Try to forgive and forget.,Try to forgive and forget.,7,matched_exact_text
+H744,Try to impress others.,Try to impress others.,3,matched_exact_text
+H524,Try to lead others.,Try to lead others.,7,matched_exact_text
+H129,Try to maintain a pleasant atmosphere.,Try to maintain a pleasant atmosphere.,1,matched_exact_text
+H1086,Try to outdo others.,Try to outdo others.,3,matched_exact_text
+E3,Try to please everyone.,Try to please everyone.,1,matched_exact_text
+E177,Try to stay in touch with myself.,Try to stay in touch with myself.,2,matched_exact_text
+H1193,Try to surpass others' accomplishments.,Try to surpass others' accomplishments.,2,matched_exact_text
+E123,Try to understand myself.,Try to understand myself.,3,matched_exact_text
+H1430,Turn my back on others.,Turn my back on others.,2,matched_exact_text
+H402,Turn plans into actions.,Turn plans into actions.,2,matched_exact_text
+H175,Understand people who think differently.,Understand people who think differently.,2,matched_exact_text
+H972,Undertake few things on my own.,Undertake few things on my own.,2,matched_exact_text
+H1272,Use difficult words.,Use difficult words.,3,matched_exact_text
+X91,Use flattery to get ahead.,Use flattery to get ahead.,3,matched_exact_text
+H1215,Use my brain.,Use my brain.,3,matched_exact_text
+H416,Use others for my own ends.,,1,missing_from_catalog
+E111,Use swear words.,Use swear words.,4,matched_exact_text
+A16,Usually end up laughing if the people around me are laughing.,Usually end up laughing if the people around me are laughing.,1,matched_exact_text
+X240,Value cooperation over competition.,Value cooperation over competition.,3,matched_exact_text
+H170,Wait for my turn.,Wait for my turn.,1,matched_exact_text
+H976,Wait for others to lead the way.,Wait for others to lead the way.,9,matched_exact_text
+H1002,Want every detail taken care of.,Want every detail taken care of.,1,matched_exact_text
+H241,Want everything to add up perfectly.,Want everything to add up perfectly.,2,matched_exact_text
+E11,"Want everything to be ""just right.""","Want everything to be ""just right.""",6,matched_exact_text
+H766,Want things done my way.,Want things done my way.,1,matched_exact_text
+H303,Want things to proceed according to plan.,Want things to proceed according to plan.,2,matched_exact_text
+P436,Want to amount to something special in others' eyes.,Want to amount to something special in others' eyes.,2,matched_exact_text
+H510,Want to be different from others.,Want to be different from others.,2,matched_exact_text
+H793,Want to be in charge.,Want to be in charge.,6,matched_exact_text
+H660,Want to be left alone.,Want to be left alone.,5,matched_exact_text
+H1057,Want to be liked.,Want to be liked.,2,matched_exact_text
+H1203,Want to be the very best.,Want to be the very best.,1,matched_exact_text
+H730,Want to be told I am right.,Want to be told I am right.,2,matched_exact_text
+H770,Want to control the conversation.,Want to control the conversation.,1,matched_exact_text
+H1221,Want to form my own opinions.,Want to form my own opinions.,1,matched_exact_text
+H507,Want to have the last word.,Want to have the last word.,1,matched_exact_text
+H1213,Want to increase my knowledge.,Want to increase my knowledge.,3,matched_exact_text
+H1290,Want to know the reasons why.,Want to know the reasons why.,1,matched_exact_text
+H204,Want to mean something to others.,Want to mean something to others.,1,matched_exact_text
+H1097,Want to please others.,Want to please others.,1,matched_exact_text
+H1107,Want to prove myself.,Want to prove myself.,1,matched_exact_text
+H680,Want to see things for myself.,Want to see things for myself.,1,matched_exact_text
+H52,Warm up quickly to others.,,7,missing_from_catalog
+H1186,Waste my time.,,8,missing_from_catalog
+H93,Wear my heart on my sleeve.,Wear my heart on my sleeve.,1,matched_exact_text
+H353,Weigh the pros against the cons.,Weigh the pros against the cons.,1,matched_exact_text
+H1052,Will agree to anything.,Will agree to anything.,1,matched_exact_text
+H198,Will do anything for others.,Will do anything for others.,2,matched_exact_text
+H1392,Will not probe deeply into a subject.,,4,missing_from_catalog
+A28,Wish I could more easily show my negative feelings.,Wish I could more easily show my negative feelings.,1,matched_exact_text
+H1329,Withhold information from others.,Withhold information from others.,2,matched_exact_text
+P431,Won't take the blame for something that's not my fault.,Won't take the blame for something that's not my fault.,1,matched_exact_text
+H264,Work according to a routine.,Work according to a routine.,1,matched_exact_text
+H1206,Work hard.,,4,missing_from_catalog
+E170,Work on improving myself.,Work on improving myself.,2,matched_exact_text
+P484,Work too much.,Work too much.,1,matched_exact_text
+H1157,Worry about things.,,9,missing_from_catalog
+P420,Worry about what people think of me.,Worry about what people think of me.,2,matched_exact_text
+A46,Would be upset if I saw an injured animal.,Would be upset if I saw an injured animal.,1,matched_exact_text
+X153,Would consider adopting a handicapped child.,Would consider adopting a handicapped child.,1,matched_exact_text
+X147,Would describe my experiences as somewhat dull.,Would describe my experiences as somewhat dull.,5,matched_exact_text
+X158,Would like to live for a while in a different country.,Would like to live for awhile in a different country.,1,text_differs
+P444,Would make a good actor.,Would make a good actor.,1,matched_exact_text
+X136,Would never cheat on my taxes.,Would never cheat on my taxes.,6,matched_exact_text
+X250,Would never go hang gliding or bungee jumping.,Would never go hang-gliding or bungee-jumping.,7,text_differs
+E71,Would never make a high risk investment.,Would never make a high-risk investment.,3,text_differs
+P367,Would never take things that aren't mine.,Would never take things that aren't mine.,2,matched_exact_text
+P485,Would not be a good comedian.,Would not be a good comedian.,1,matched_exact_text
+H142,Wouldn't harm a fly.,Wouldn't harm a fly.,1,matched_exact_text
+H809,Yell at people.,Yell at people.,2,matched_exact_text

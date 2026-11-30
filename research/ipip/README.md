@@ -1,105 +1,42 @@
-# IPIP research inventory
+# IPIP research data package
 
-Рабочая документация и инвентаризация источников IPIP для проекта finally-normal-tests
+This package contains CSV exports of two uploaded IPIP 2018 tables, a corrected item-ID reconciliation, and the original uploaded source files.
 
-Этот каталог отделён от пользовательских тестов. Его содержимое не подключено к приложению, не загружается в браузер и не регистрируется в tests/index.json
+## Files
 
-## Файлы
+- `IPIP2539items.csv` - full 2,539-row item catalogue (`item`, `itnum`, `instlet`)
+- `ScalesFor967items.csv` - full 967-row scale-assignment table, retaining all 31 original columns
+- `reconciliation.csv` - row-by-row comparison of the assignment table against the item catalogue
+- `original_sources/` - the two original XLS workbooks and their two DOCX explanatory documents
 
-- `inventory.json` - машинно-читаемая сводка источников, структуры таблиц, количеств, префиксов и результатов сверки
-- `IPIP2539items.csv` - полная CSV-копия каталога из 2 539 строк
-- `ScalesFor967items.csv` - полная CSV-копия таблицы соответствий из 967 строк
-- `reconciliation.csv` - построчная сверка всех 967 записей таблицы соответствий с каталогом
-- `README.md` - описание источников, правил интерпретации и ограничений
+CSV files are UTF-8, comma-delimited, with headers. Text and IDs are retained from the source workbooks; no question wording has been silently edited.
 
-Полные исходные таблицы опубликованы в Harvard Dataverse. CSV-файлы в этом каталоге - рабочие копии предоставленных исходных XLS-файлов для удобного анализа и поиска. Исходные XLS остаются первичными файлами; CSV не следует редактировать как замену оригиналу
+## Reconciliation result
 
-## Источники
-
-Исследованы четыре файла датасета IPIP 2018:
-
-1. `IPIP2539items.xls` - каталог из 2 539 вопросов, поля `item`, `itnum`, `instlet`
-2. `ScalesFor967items.xls` - 967 вопросов и их связи с наборами шкал
-3. `ScalesFor967itemsDoc.docx` - описание таблицы соответствий
-4. `IPIP items administered.docx` - периоды администрирования и обозначения инструментов для буквенных префиксов
-
-Публикация: [Harvard Dataverse - IPIP 2018 dataset](https://doi.org/10.7910/DVN/UF52WY)
-
-Указанная версия опубликована 8 августа 2018 года. Лицензия датасета - CC0 1.0 Universal Public Domain Dedication
-
-## Что содержится в таблице соответствий
-
-Документация источника описывает 967 IPIP items, использованные для воспроизведения (*cloning*) элементов существующих инструментов
-
-Колонки инструментов указывают, к какой шкале соответствующего набора отнесён вопрос. Следующая колонка с суффиксом `sgn` содержит знак обратного ключа. Знак `-` означает, что item реверсировался для этой шкалы; пустая ячейка означает прямое кодирование
-
-Перечень наборов: Big 5, Seven Factor, AB5C, NEO Domain, NEO Facet, CPI, HPI, HIC, TCI, The 16PF, JPI-R, Six FPQ, MPQ и Emot_Int
-
-Для AB5C документ отдельно указывает, что римские цифры обозначают комбинации факторов Big Five: первая цифра - доминирующий фактор, знаки `+` и `-` - полюс фактора
-
-**Важно:** таблица соответствий не является полным руководством по подсчёту. По ней нельзя самостоятельно восстановить шкалу ответов, формулу суммирования, обработку пропусков, нормы или нормализацию
-
-## Результаты сверки
-
-Сверка выполнена по первому идентификатору в поле `itnum` каталога. В 66 строках каталога `itnum` содержит несколько значений через запятую. Дополнительные значения повторяются у разных вопросов, поэтому их нельзя считать самостоятельными глобально уникальными ID. Сопоставление всей ячейки целиком ранее создало ложное расхождение в 63 записях.
-
-| Проверка | Результат |
+| Status | Rows |
 |---|---:|
-| Строк в каталоге | 2 539 |
-| Уникальных основных ID каталога | 2 539 |
-| Строк в таблице соответствий | 967 |
-| Уникальных ID в таблице соответствий | 967 |
-| Совпавших ID | 966 |
-| Совпавших ID с одинаковым текстом | 948 |
-| Совпавших ID с различающимся текстом | 18 |
-| ID таблицы соответствий, отсутствующие в каталоге | 1 |
+| Matching ID and identical text | 886 |
+| Matching ID but different text | 18 |
+| Assignment-table ID absent from catalogue | 63 |
+| Total assignment-table rows | 967 |
 
-Единственный отсутствующий ID:
+The 63 unmatched IDs are distributed as follows: H: 62, X: 1. Their absence from this catalogue is a fact about these two files; the supplied explanatory documents do not establish the reason.
 
-- `X261` - “Enjoy the beauty of nature.”, `N_Scales = 2`
+The 18 text differences are retained in both source columns in `reconciliation.csv`. Do not choose one wording as canonical without further provenance.
 
-Причина отсутствия `X261` в каталоге по двум таблицам и их документации не установлена. Не добавлять его в каталог и не подбирать ему похожий вопрос без дополнительного источника.
+## Interpretation limits
 
-Полный список 18 различающихся формулировок, а также все 967 статусов сопоставления находятся в `reconciliation.csv` и `inventory.json`. Сохранять обе исходные формулировки.
+The assignment-table documentation says the table identifies which instrument scale each item was used for and whether it was reversed (`-`) for that scale. It does not provide complete response coding, scoring formulas, missing-response rules, norms, or normalization instructions. Those must be researched separately for each instrument.
 
-## Префиксы и периоды администрирования
+The administration document associates item-ID prefixes with dates/instrument labels. It does not explain why 63 assignment IDs are absent from the 2,539-item catalogue.
 
-`IPIP items administered.docx` связывает префиксы с периодами и обозначениями инструментов:
+## Source provenance
 
-- H - spring 1994, документ указывает 858
-- X - fall 1995, документ указывает 275
-- E - fall 1996, документ указывает 179
-- B - fall 1997, BRI
-- P - summer 1998, PAS
-- A - spring 2000, PEA
-- D - summer 2001, SDV
-- Q - summer 2002, EPS
-- R - spring 2003, PRS
-- M - fall 2003, SPA
-- V - fall 2004, PPQ
+Dataset: IPIP 2018, Harvard Dataverse, DOI: https://doi.org/10.7910/DVN/UF52WY
+Version date: 2018-08-08
+Dataset licence: CC0 1.0 Universal Public Domain Dedication
 
-Для H, X и E указаны числа; для остальных - коды инструментов. Не расшифровывать коды без дополнительного источника
-
-В каталоге 2 539 items подсчитано 214 записей с префиксом X, тогда как в документе указано 275. Для H (858) и E (179) значения совпадают. Причина расхождения X не установлена
-
-## Правила дальнейшей работы
-
-1. Перед анализом IPIP прочитать этот файл и `inventory.json`
-2. Для поиска по данным использовать CSV-копии; оригинальные формулировки и колонки не переписывать
-3. Сверять `Item Num` с первым значением `itnum`, не разбивая последующие значения на отдельные глобальные ID
-4. Различать исходный каталог items, таблицу соответствий и документацию по администрированию
-5. Не считать отсутствие ID в одном файле доказательством ошибки или недействительности вопроса
-6. Не заменять формулировки из одной таблицы формулировками из другой
-7. Не выводить scoring только из колонок принадлежности и reverse marker
-8. Для каждой методики отдельно искать оригинальные инструкции, формат ответов, ключи, правила подсчёта и нормы
-9. Отделять факты из источников от выводов и гипотез
-10. При добавлении новых материалов фиксировать URL, автора/организацию, версию, дату доступа и лицензию
-
-## Текущий статус
-
-- обе таблицы и оба документа прочитаны
-- полные CSV-копии двух исходных таблиц подготовлены локально; их публикация в репозитории ещё ожидается
-- сверка по первому идентификатору выполнена: 966 совпадений, 1 отсутствующий ID и 18 различающихся формулировок
-- причина отсутствия X261 не установлена
-- полные scoring-инструкции по всем перечисленным методикам не собраны
-- адаптеры и интеграция с приложением не реализованы
+CSV SHA-256:
+- `IPIP2539items.csv`: `d7b5078abc781c468eb04fc61bae98c9a98234d58ef2bc3404131d9b9992ef2a`
+- `ScalesFor967items.csv`: `0b04cf6c6e3d3e32d9330526b62a210cbf4e78806fd1ce6ad7e17c2bef62d572`
+- `reconciliation.csv`: `1cf2ace2c73f81e4c883eb11e12d2000f02461b0838086a290ebb548e222801f`
