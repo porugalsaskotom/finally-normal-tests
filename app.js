@@ -208,8 +208,8 @@ function renderDeveloperReport(outcome) {
 function renderResult() {
   if(activeTest.scales?.length){
     const out=calculateMultiScaleResult();
-    app.innerHTML='<button class="back-link" id="home">← все тесты</button><section class="result-panel"><p class="eyebrow">тест завершён</p><h1>'+escapeHtml(out.topScale?.title||"твой профиль")+'</h1><p class="result-description">наиболее выраженное направление по ответам</p><div class="scale-results">'+
-      out.scales.map(s=>'<div class="scale-result"><div class="scale-result-heading"><strong>'+escapeHtml(s.title)+'</strong><span>'+out.profile[s.id].percent+'%</span></div><div class="progress-track"><div class="progress-fill" style="width:'+out.profile[s.id].percent+'%"></div></div><p>'+escapeHtml(s.description||'')+'</p></div>').join('')+
+    app.innerHTML='<button class="back-link" id="home">← все тесты</button><section class="result-panel"><p class="eyebrow">тест завершён</p><h1>'+escapeHtml(activeTest.scoring?.display_raw_scores ? "твой профиль" : (out.topScale?.title||"твой профиль"))+'</h1><p class="result-description">'+escapeHtml(activeTest.scoring?.display_raw_scores ? "баллы по каждому фактору и аспекту" : "наиболее выраженное направление по ответам")+'</p><div class="scale-results">'+
+      out.scales.map(s=>'<div class="scale-result"><div class="scale-result-heading"><strong>'+escapeHtml(s.title)+'</strong><span>'+(activeTest.scoring?.display_raw_scores ? out.profile[s.id].raw+' / '+out.profile[s.id].possible : out.profile[s.id].percent+'%')+'</span></div><div class="progress-track"><div class="progress-fill" style="width:'+out.profile[s.id].percent+'%"></div></div><p>'+escapeHtml(s.description||'')+'</p></div>').join('')+
       '</div>'+renderDeveloperReport(out)+renderDevQuestionManager()+'<div class="result-actions"><button class="button" id="retry">пройти ещё раз</button></div></section>';
   } else {
     const out=calculateLegacyResult(), result=out.result;
