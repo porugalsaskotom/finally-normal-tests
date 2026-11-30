@@ -1,6 +1,7 @@
 {
   "tests": [
     "testovyi_test/test.json",
-    "demo_multi_scale/test.json"
+    "demo_multi_scale/test.json",
+    "adventure_time_character/test.json"
   ]
 }
