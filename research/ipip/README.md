@@ -1,6 +1,6 @@
 # IPIP research data package
 
-This package contains CSV exports of two uploaded IPIP 2018 tables, a corrected item-ID reconciliation, and the original uploaded source files.
+This folder stores source data and concise research notes for the project's test-development work. It is not loaded by the website or by the test runtime.
 
 ## Files
 
@@ -8,19 +8,24 @@ This package contains CSV exports of two uploaded IPIP 2018 tables, a corrected 
 - `ScalesFor967items.csv` - full 967-row scale-assignment table, retaining all 31 original columns
 - `reconciliation.csv` - row-by-row comparison of the assignment table against the item catalogue
 - `original_sources/` - the two original XLS workbooks and their two DOCX explanatory documents
+- `inventory.json` - machine-readable inventory and reconciliation details
+- `source_document_notes.md` - notes transcribed from the supplied explanatory documents
+- `USAGE_NOTES.md` - current project-level conclusions, candidate methods, and research limits
 
 CSV files are UTF-8, comma-delimited, with headers. Text and IDs are retained from the source workbooks; no question wording has been silently edited.
 
 ## Reconciliation result
 
+The correct comparison uses the first identifier in each catalogue `itnum` cell. Some `itnum` cells contain comma-separated identifiers; later values are reused across catalogue rows and must not be treated as globally unique item IDs.
+
 | Status | Rows |
 |---|---:|
-| Matching ID and identical text | 886 |
+| Matching ID and identical text | 948 |
 | Matching ID but different text | 18 |
-| Assignment-table ID absent from catalogue | 63 |
+| Assignment-table ID absent from catalogue | 1 |
 | Total assignment-table rows | 967 |
 
-The 63 unmatched IDs are distributed as follows: H: 62, X: 1. Their absence from this catalogue is a fact about these two files; the supplied explanatory documents do not establish the reason.
+The one remaining unmatched ID is `X261` ("Enjoy the beauty of nature."). The supplied explanatory documents do not establish why it is absent from the 2,539-item catalogue.
 
 The 18 text differences are retained in both source columns in `reconciliation.csv`. Do not choose one wording as canonical without further provenance.
 
@@ -28,12 +33,12 @@ The 18 text differences are retained in both source columns in `reconciliation.c
 
 The assignment-table documentation says the table identifies which instrument scale each item was used for and whether it was reversed (`-`) for that scale. It does not provide complete response coding, scoring formulas, missing-response rules, norms, or normalization instructions. Those must be researched separately for each instrument.
 
-The administration document associates item-ID prefixes with dates/instrument labels. It does not explain why 63 assignment IDs are absent from the 2,539-item catalogue.
+The administration document associates item-ID prefixes with dates/instrument labels. Codes are retained as given and are not expanded unless a reliable source is found.
 
 ## Source provenance
 
-Dataset: IPIP 2018, Harvard Dataverse, DOI: https://doi.org/10.7910/DVN/UF52WY
-Version date: 2018-08-08
+Dataset: IPIP 2018, Harvard Dataverse, DOI: https://doi.org/10.7910/DVN/UF52WY  
+Version date: 2018-08-08  
 Dataset licence: CC0 1.0 Universal Public Domain Dedication
 
 CSV SHA-256:
