@@ -1,5 +1,7 @@
 # IPIP research data package
 
+> Для обзора разных систем оценки личности (включая BFI-2-S, который не относится к IPIP) см. [общий справочник методик](../personality_assessment_systems.md).
+
 This folder stores source data and concise research notes for the project's test-development work. It is not loaded by the website or by the test runtime.
 
 ## Files
