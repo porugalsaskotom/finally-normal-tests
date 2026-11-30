@@ -1,0 +1,86 @@
+{
+  "dataset": "IPIP 2018 dataset",
+  "dataverse_doi": "10.7910/DVN/UF52WY",
+  "version_date": "2018-08-08",
+  "license": "CC0 1.0 Universal Public Domain Dedication",
+  "files": {
+    "catalog": {
+      "source_file": "IPIP2539items.xls",
+      "rows": 2539,
+      "columns": ["item", "itnum", "instlet"]
+    },
+    "scale_assignments": {
+      "source_file": "ScalesFor967items.xls",
+      "rows": 967,
+      "columns": ["Item Num", "Item", "N_Scales", "Big5", "B5sgn", "Seven Factor", "SEVsgn", "AB5C", "AB5sgn", "NEO Domain", "NEODsgn", "NEO Facet", "NEOFsgn", "CPI", "CPIsgn", "HPI", "HPIsgn", "HIC", "HICsgn", "TCI", "TCIsgn", "The 16PF", "PFsgn", "JPIR", "JPIsgn", "Six FPQ", "FPQsgn", "MPQ", "MPQsgn", "Emot_Int", "EMOTsgn"],
+      "assignment_count_sum_N_Scales": 2781
+    }
+  },
+  "catalog_prefix_counts": {"A":146,"B":31,"C":23,"D":119,"E":179,"H":858,"M":79,"N":24,"P":160,"Q":256,"R":80,"S":35,"V":335,"X":214},
+  "administered_document": {
+    "source_file": "IPIP items administered.docx",
+    "entries": {
+      "H":{"period":"spring 1994","document_value":"858"},
+      "X":{"period":"fall 1995","document_value":"275"},
+      "E":{"period":"fall 1996","document_value":"179"},
+      "B":{"period":"fall 1997","document_value":"BRI"},
+      "P":{"period":"summer 1998","document_value":"PAS"},
+      "A":{"period":"spring 2000","document_value":"PEA"},
+      "D":{"period":"summer 2001","document_value":"SDV"},
+      "Q":{"period":"summer 2002","document_value":"EPS"},
+      "R":{"period":"spring 2003","document_value":"PRS"},
+      "M":{"period":"fall 2003","document_value":"SPA"},
+      "V":{"period":"fall 2004","document_value":"PPQ"}
+    },
+    "note":"For H, X and E the document gives numbers; for other prefixes it gives instrument codes. Codes are not expanded here."
+  },
+  "scale_sets": {
+    "Big5":{"description":"Big Five dimensions from 360 TDA factor analysis","rows_with_assignment":100,"reverse_marker_column":"B5sgn"},
+    "Seven Factor":{"description":"Saucier 7-factor scales","rows_with_assignment":70,"reverse_marker_column":"SEVsgn"},
+    "AB5C":{"description":"45 AB5C facets","rows_with_assignment":485,"reverse_marker_column":"AB5sgn"},
+    "NEO Domain":{"description":"NEO Big Five domains","rows_with_assignment":100,"reverse_marker_column":"NEODsgn"},
+    "NEO Facet":{"description":"NEO 30 facets","rows_with_assignment":300,"reverse_marker_column":"NEOFsgn"},
+    "CPI":{"description":"California Psychological Inventory","rows_with_assignment":332,"reverse_marker_column":"CPIsgn"},
+    "HPI":{"description":"Hogan Personality Inventory","rows_with_assignment":130,"reverse_marker_column":"HPIsgn"},
+    "HIC":{"description":"Hogan lower-level constructs","rows_with_assignment":247,"reverse_marker_column":"HICsgn"},
+    "TCI":{"description":"Temperament and Character Inventory","rows_with_assignment":284,"reverse_marker_column":"TCIsgn"},
+    "The 16PF":{"description":"Cattell's 16 Personality Factor Questionnaire","rows_with_assignment":163,"reverse_marker_column":"PFsgn"},
+    "JPIR":{"description":"Jackson Personality Inventory","rows_with_assignment":142,"reverse_marker_column":"JPIsgn"},
+    "Six FPQ":{"description":"Six Factor Personality Questionnaire","rows_with_assignment":233,"reverse_marker_column":"FPQsgn"},
+    "MPQ":{"description":"Multidimensional Personality Questionnaire","rows_with_assignment":127,"reverse_marker_column":"MPQsgn"},
+    "Emot_Int":{"description":"Potential Emotional Intelligence components","rows_with_assignment":68,"reverse_marker_column":"EMOTsgn"}
+  },
+  "reconciliation": {
+    "matched_ids":904,
+    "matched_text_identical":886,
+    "matched_text_differs":18,
+    "missing_from_catalog":63,
+    "missing_ids":["H54","H1100","H843","H927","H991","H596","H686","H1046","H562","H661","H34","H737","H650","H736","H1018","H779","H1063","H1195","H2016","H1217","X261","H1388","H1174","H754","H517","H1144","H304","H646","H1276","H1382","H1119","H154","H149","H1281","H822","H441","H244","H153","H1136","H1244","H438","H78","H2029","H714","H948","H1362","H32","H1218","H862","H1140","H3","H988","H427","H334","H918","H186","H113","H416","H52","H1186","H1392","H1206","H1157"],
+    "text_mismatches":[
+      {"item_num":"E28","mapping_item_text":"Believe appearances are important.","catalog_item_text":"Believe that appearances are important."},
+      {"item_num":"E51","mapping_item_text":"Believe crying helps me feel better.","catalog_item_text":"Believe that crying helps me feel better."},
+      {"item_num":"A124","mapping_item_text":"Believe emotions give direction to life.","catalog_item_text":"Believe that emotions give direction to life."},
+      {"item_num":"A6","mapping_item_text":"Believe important decisions should be based on logical reasoning.","catalog_item_text":"Believe that important decisions should be based on logical reasoning."},
+      {"item_num":"X178","mapping_item_text":"Believe laws should be strictly enforced.","catalog_item_text":"Believe that laws should be strictly enforced."},
+      {"item_num":"X70","mapping_item_text":"Believe people should fend for themselves.","catalog_item_text":"Believe that people should fend for themselves."},
+      {"item_num":"A24","mapping_item_text":"Believe the poor deserve our sympathy.","catalog_item_text":"Believe that the poor deserve our sympathy."},
+      {"item_num":"E138","mapping_item_text":"Believe there are many sides to most issues.","catalog_item_text":"Believe that there are many sides to most issues."},
+      {"item_num":"P383","mapping_item_text":"Believe there is never an excuse for lying.","catalog_item_text":"Believe that there is never an excuse for lying."},
+      {"item_num":"E24","mapping_item_text":"Do things I later regret.","catalog_item_text":"Do things that I later regret."},
+      {"item_num":"P419","mapping_item_text":"Do things men traditionally do.","catalog_item_text":"Do things that men traditionally do."},
+      {"item_num":"H579","mapping_item_text":"Don't think laws apply to me.","catalog_item_text":"Don't think that laws apply to me."},
+      {"item_num":"P354","mapping_item_text":"Feel it's OK that some people don't like me.","catalog_item_text":"Feel that it's OK that some people don't like me."},
+      {"item_num":"H159","mapping_item_text":"Respect others' feelings.","catalog_item_text":"Respect others’ feelings."},
+      {"item_num":"A139","mapping_item_text":"Show my feelings when I'm happy.","catalog_item_text":"Show my feelings when I’m happy."},
+      {"item_num":"X158","mapping_item_text":"Would like to live for a while in a different country.","catalog_item_text":"Would like to live for awhile in a different country."},
+      {"item_num":"X250","mapping_item_text":"Would never go hang gliding or bungee jumping.","catalog_item_text":"Would never go hang-gliding or bungee-jumping."},
+      {"item_num":"E71","mapping_item_text":"Would never make a high risk investment.","catalog_item_text":"Would never make a high-risk investment."}
+    ],
+    "note":"Keep both source wordings. Do not silently reconcile or replace either text."
+  },
+  "interpretation_rules": {
+    "reverse_marker":"A '-' in the paired sign column means the item was reversed for that scale; blank means unreversed",
+    "scoring":"This assignment table is not a complete scoring manual. Do not infer response coding, total-score formulas, missing-data handling, or normalization from the assignment alone.",
+    "ab5c":"Roman numerals identify blended Big Five dimensions; first numeral is dominant. +/- marks the pole."
+  }
+}
