@@ -5,7 +5,7 @@
   "duration": "5-7 минут",
   "published": true,
   "dev_tools": {
-    "enabled": false
+    "enabled": true
   },
   "assets": {},
   "scoring": {
