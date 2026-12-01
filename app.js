@@ -198,11 +198,16 @@ function calculateLegacyResult() {
 }
 function renderDeveloperReport(outcome) {
   if(!isDevEnabled()) return "";
-  return '<section class="dev-report"><h2>developer tools - отчёт</h2><p class="dev-note">участвуют только активные вопросы</p>' +
-    outcome.details.map((d,i)=>'<div class="dev-question"><strong>'+(i+1)+'. '+escapeHtml(d.question.text)+'</strong>' +
-      d.answers.map(a=>'<div class="dev-answer"><span>'+escapeHtml(a.text)+'</span><span>'+Object.entries(a.scores||{}).map(([id,v])=>escapeHtml(id)+': '+Number(v).toFixed(2)).join(' · ')+'</span></div>').join('') +
-      '<div class="dev-total">баллы за вопрос: '+Object.entries(d.scores).map(([id,v])=>escapeHtml(id)+': '+v.toFixed(2)).join(' · ')+'</div></div>').join('') +
-    '<h3>итоговые значения</h3>'+outcome.scales.map(s=>'<div class="dev-scale-row"><span>'+escapeHtml(s.title)+'</span><strong>'+outcome.profile[s.id].raw.toFixed(2)+' / '+outcome.profile[s.id].possible.toFixed(2)+' · '+outcome.profile[s.id].percent+'%</strong></div>').join('')+
+  return '<section class="dev-report"><h2>developer tools - отчёт</h2><p class="dev-note">полный протокол ответов и подсчёта; участвуют только активные вопросы</p>' +
+    outcome.details.map((d,i)=>{
+      const factor=d.question.factor, aspect=d.question.aspect;
+      const chosen=d.answers[0];
+      const scoreLines=chosen
+        ? '<div class="dev-answer"><span>выбранный ответ: '+escapeHtml(chosen.text)+'</span><strong>'+escapeHtml(factor)+': '+Number(chosen.scores?.[factor]??0)+' · '+escapeHtml(aspect)+': '+Number(chosen.scores?.[aspect]??0)+'</strong></div>'
+        : '<div class="dev-answer">ответ не выбран</div>';
+      return '<div class="dev-question"><strong>'+(i+1)+'. '+escapeHtml(d.question.text)+'</strong>'+scoreLines+'</div>';
+    }).join('') +
+    '<h3>итоговые значения</h3>'+outcome.scales.map(s=>'<div class="dev-scale-row"><span>'+escapeHtml(s.title)+'</span><strong>'+outcome.profile[s.id].raw.toFixed(0)+' / '+outcome.profile[s.id].possible.toFixed(0)+' · '+outcome.profile[s.id].percent+'%</strong></div>').join('')+
     '<p class="dev-note">исключено вопросов: '+(activeTest.questions.length-activeQuestions.length)+'</p></section>';
 }
 function renderResult() {
