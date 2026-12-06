@@ -67,11 +67,12 @@ function renderTestStart() {
   app.innerHTML = '<button class="back-link" id="catalog">← все тесты</button><section class="result-panel">' +
     '<p class="eyebrow">тест</p><h1>' + escapeHtml(activeTest.title) + '</h1><p class="result-description">' + escapeHtml(activeTest.description || "") + '</p>' +
     '<p class="result-score">' + count + ' вопросов</p>' +
-    (count ? '<button class="button" id="begin">начать тест</button>' : '<p class="dev-note">нет активных вопросов - включи хотя бы один вопрос</p>') +
+    (count ? '<div class="start-actions"><button class="button" id="begin">пройти тест</button>' + (isDevEnabled() ? '<button class="button secondary" id="random-complete">закончить тест с рандомными ответами</button>' : '') + '</div>' : '<p class="dev-note">нет активных вопросов - включи хотя бы один вопрос</p>') +
     (selectedAnswers.length ? '<button class="button secondary" id="resume-test">продолжить прохождение</button>' : '') +
     renderDevQuestionManager() + '</section>';
   document.getElementById("catalog").addEventListener("click", renderCatalog);
   document.getElementById("begin")?.addEventListener("click", startTest);
+  document.getElementById("random-complete")?.addEventListener("click", completeWithRandomAnswers);
   document.getElementById("resume-test")?.addEventListener("click", resumeTest);
   bindDevQuestionManager();
 }
@@ -158,71 +159,254 @@ function aggregate(values, method) {
   if (method==="min") return Math.min(...values);
   return values.reduce((a,b)=>a+b,0)/values.length;
 }
+function getSelectedAnswerIndices(selection) {
+  if (Array.isArray(selection)) return selection.filter(Number.isInteger);
+  return Number.isInteger(selection) ? [selection] : [];
+}
+function getSelectedAnswers(question, selection) {
+  return getSelectedAnswerIndices(selection).map(index => question.answers[index]).filter(Boolean);
+}
+function getAnswerScoreEntries(answer) {
+  if (!answer || typeof answer !== "object") return [];
+  if (answer.scores && !Array.isArray(answer.scores) && typeof answer.scores === "object") {
+    return Object.entries(answer.scores).map(([key, value]) => {
+      const scale = (activeTest.scales || []).find(item => item.id === key);
+      return { key, label: scale?.title || key, kind: scale?.kind || "scale", value: Number(value) || 0 };
+    });
+  }
+  if (Array.isArray(answer.scores)) {
+    return answer.scores.filter(item => item && typeof item === "object").map((item, index) => {
+      const key = item.category ?? item.scale ?? item.characteristic ?? item.id ?? ("score_" + (index + 1));
+      return {
+        key: String(key),
+        label: String(item.title || item.label || item.category || item.scale || item.characteristic || key),
+        kind: item.category !== undefined ? "category" : (item.scale !== undefined ? "scale" : "characteristic"),
+        value: Number(item.points ?? item.score ?? item.value ?? 0) || 0
+      };
+    });
+  }
+  if (Object.prototype.hasOwnProperty.call(answer, "score")) {
+    return [{ key: "total", label: "общий балл", kind: "total", value: Number(answer.score) || 0 }];
+  }
+  if (Object.prototype.hasOwnProperty.call(answer, "points")) {
+    return [{ key: "total", label: "общий балл", kind: "total", value: Number(answer.points) || 0 }];
+  }
+  return [];
+}
+function buildQuestionReport(question, selection, index, method, mode) {
+  const selectedIndices = getSelectedAnswerIndices(selection);
+  const selected = selectedIndices.map(answerIndex => {
+    const answer = question.answers[answerIndex];
+    return {
+      index: answerIndex,
+      id: answer?.id ?? null,
+      text: answer?.text ?? ("ответ " + (answerIndex + 1)),
+      rawScores: getAnswerScoreEntries(answer)
+    };
+  });
+  const metadata = new Map();
+  selected.forEach(answer => answer.rawScores.forEach(entry => {
+    if (!metadata.has(entry.key)) metadata.set(entry.key, { key: entry.key, label: entry.label, kind: entry.kind });
+  }));
+  const scores = {};
+  metadata.forEach((meta, key) => {
+    const values = selected.map(answer => answer.rawScores.find(entry => entry.key === key)?.value ?? 0);
+    const value = mode === "categories" ? values.reduce((sum, item) => sum + item, 0)
+      : aggregate(values, method || "sum");
+    scores[key] = { ...meta, value };
+  });
+  return {
+    question,
+    questionIndex: index,
+    questionId: question.id ?? ("question_" + (index + 1)),
+    questionType: question.type || "single_choice",
+    selection,
+    selected,
+    method: method || "sum",
+    scores
+  };
+}
+function buildScoreSummary(reportDetails) {
+  const summary = {};
+  reportDetails.forEach(detail => Object.values(detail.scores || {}).forEach(entry => {
+    if (!summary[entry.key]) summary[entry.key] = {
+      key: entry.key, label: entry.label, kind: entry.kind, value: 0, questionCount: 0
+    };
+    summary[entry.key].value += entry.value;
+    summary[entry.key].questionCount += 1;
+  }));
+  return summary;
+}
+function getExcludedQuestions() {
+  return (activeTest.questions || []).filter(question =>
+    !activeQuestions.some(active => active.id === question.id)
+  );
+}
 function calculateMultiScaleResult() {
   const scales = activeTest.scales || [];
-  const details = activeQuestions.map((question,i) => {
-    const selection = selectedAnswers[i], indices = Array.isArray(selection)?selection:[selection];
-    const answers = indices.filter(Number.isInteger).map(index=>question.answers[index]);
+  const details = activeQuestions.map((question, i) => {
+    const answers = getSelectedAnswers(question, selectedAnswers[i]);
     const method = question.aggregation || activeTest.scoring?.multi_select_aggregation || "average";
     const scores = {};
-    scales.forEach(scale=>scores[scale.id]=aggregate(answers.map(a=>Number(a.scores?.[scale.id]??0)),method));
-    return {question,answers,method,scores};
+    scales.forEach(scale => scores[scale.id] = aggregate(
+      answers.map(answer => Number(answer.scores?.[scale.id] ?? 0)), method
+    ));
+    return { question, answers, method, scores };
   });
   const profile = {};
-  scales.forEach(scale=>{
-    let earned=0,possible=0;
-    details.forEach(d=>{
-      earned+=d.scores[scale.id]||0;
-      const values=d.question.answers.map(a=>Number(a.scores?.[scale.id]??0));
-      possible+=d.question.type==="multiple_choice"&&d.method==="sum"
-        ? values.reduce((sum,v)=>sum+Math.max(0,v),0) : Math.max(0,...values);
+  scales.forEach(scale => {
+    let earned = 0, possible = 0;
+    details.forEach(detail => {
+      earned += detail.scores[scale.id] || 0;
+      const values = detail.question.answers.map(answer => Number(answer.scores?.[scale.id] ?? 0));
+      possible += detail.question.type === "multiple_choice" && detail.method === "sum"
+        ? values.reduce((sum, value) => sum + Math.max(0, value), 0)
+        : Math.max(0, ...values);
     });
-    profile[scale.id]={raw:earned,possible,percent:possible?Math.round(earned/possible*100):0};
+    profile[scale.id] = {
+      raw: earned,
+      possible,
+      percent: possible ? Math.round(earned / possible * 100) : 0
+    };
   });
-  const topScale=[...scales].sort((a,b)=>profile[b.id].percent-profile[a.id].percent)[0];
-  return {scales,details,profile,topScale};
+  const topScale = [...scales].sort((a, b) => profile[b.id].percent - profile[a.id].percent)[0];
+  const reportDetails = activeQuestions.map((question, i) => {
+    const method = question.aggregation || activeTest.scoring?.multi_select_aggregation || "average";
+    const report = buildQuestionReport(question, selectedAnswers[i], i, method, "multi_scale");
+    report.scores = {};
+    scales.forEach(scale => {
+      report.scores[scale.id] = {
+        key: scale.id,
+        label: scale.title || scale.id,
+        kind: scale.kind || "scale",
+        value: details[i].scores[scale.id] || 0
+      };
+    });
+    return report;
+  });
+  return {
+    scales, details, profile, topScale, reportDetails,
+    summary: buildScoreSummary(reportDetails),
+    excludedQuestions: getExcludedQuestions()
+  };
 }
 function calculateLegacyResult() {
-  const scoring=activeTest.scoring||{type:"sum",results:[]};
-  if(scoring.type==="categories"){
-    const totals={};
-    activeQuestions.forEach((q,i)=>{
-      const answer=q.answers[selectedAnswers[i]];
-      (answer.scores||[]).forEach(item=>totals[item.category]=(totals[item.category]||0)+Number(item.points||0));
-    });
-    const winner=Object.entries(totals).sort((a,b)=>b[1]-a[1])[0];
-    return {result:scoring.results.find(item=>item.category===winner?.[0]),score:winner?winner[1]:0,label:winner?.[0]||""};
+  const scoring = activeTest.scoring || { type: "sum", results: [] };
+  const mode = scoring.type === "categories" ? "categories" : "sum";
+  const reportDetails = activeQuestions.map((question, i) => {
+    const method = question.aggregation || scoring.multi_select_aggregation ||
+      (question.type === "multiple_choice" ? "sum" : "sum");
+    return buildQuestionReport(question, selectedAnswers[i], i, method, mode);
+  });
+  if (mode === "categories") {
+    const totals = {};
+    reportDetails.forEach(detail => Object.values(detail.scores).forEach(entry => {
+      if (entry.kind === "category") totals[entry.key] = (totals[entry.key] || 0) + entry.value;
+    }));
+    const winner = Object.entries(totals).sort((a, b) => b[1] - a[1])[0];
+    return {
+      result: scoring.results.find(item => item.category === winner?.[0]),
+      score: winner ? winner[1] : 0,
+      label: winner?.[0] || "",
+      totals,
+      reportDetails,
+      summary: buildScoreSummary(reportDetails),
+      excludedQuestions: getExcludedQuestions()
+    };
   }
-  const score=activeQuestions.reduce((sum,q,i)=>sum+Number(q.answers[selectedAnswers[i]]?.score||0),0);
-  return {result:scoring.results.find(item=>score>=item.min&&score<=item.max),score};
+  const score = activeQuestions.reduce((sum, question, i) => {
+    const answers = getSelectedAnswers(question, selectedAnswers[i]);
+    const values = answers.map(answer => Number(answer.score ?? answer.points ?? 0) || 0);
+    const method = question.aggregation || scoring.multi_select_aggregation ||
+      (question.type === "multiple_choice" ? "sum" : "sum");
+    return sum + aggregate(values, method);
+  }, 0);
+  return {
+    result: scoring.results.find(item => score >= item.min && score <= item.max),
+    score,
+    reportDetails,
+    summary: buildScoreSummary(reportDetails),
+    excludedQuestions: getExcludedQuestions()
+  };
+}
+function renderScoreEntries(entries) {
+  const values = Object.values(entries || {});
+  if (!values.length) return '<div class="dev-score-empty">баллы не заданы</div>';
+  return '<div class="dev-score-list">' + values.map(entry =>
+    '<div class="dev-score-row"><span>' + escapeHtml(entry.label) + ' <small>(' + escapeHtml(entry.kind) + ')</small></span><strong>' +
+    Number(entry.value).toFixed(2).replace(/\.00$/, "") + '</strong></div>'
+  ).join("") + '</div>';
 }
 function renderDeveloperReport(outcome) {
-  if(!isDevEnabled()) return "";
-  return '<section class="dev-report"><h2>developer tools - отчёт</h2><p class="dev-note">полный протокол ответов и подсчёта; участвуют только активные вопросы</p>' +
-    outcome.details.map((d,i)=>{
-      const factor=d.question.factor, aspect=d.question.aspect;
-      const chosen=d.answers[0];
-      const scoreLines=chosen
-        ? '<div class="dev-answer"><span>выбранный ответ: '+escapeHtml(chosen.text)+'</span><strong>'+escapeHtml(factor)+': '+Number(chosen.scores?.[factor]??0)+' · '+escapeHtml(aspect)+': '+Number(chosen.scores?.[aspect]??0)+'</strong></div>'
-        : '<div class="dev-answer">ответ не выбран</div>';
-      return '<div class="dev-question"><strong>'+(i+1)+'. '+escapeHtml(d.question.text)+'</strong>'+scoreLines+'</div>';
-    }).join('') +
-    '<h3>итоговые значения</h3>'+outcome.scales.map(s=>'<div class="dev-scale-row"><span>'+escapeHtml(s.title)+'</span><strong>'+outcome.profile[s.id].raw.toFixed(0)+' / '+outcome.profile[s.id].possible.toFixed(0)+' · '+outcome.profile[s.id].percent+'%</strong></div>').join('')+
-    '<p class="dev-note">исключено вопросов: '+(activeTest.questions.length-activeQuestions.length)+'</p></section>';
-}
-function renderResult() {
-  if(activeTest.scales?.length){
-    const out=calculateMultiScaleResult();
-    app.innerHTML='<button class="back-link" id="home">← все тесты</button><section class="result-panel"><p class="eyebrow">тест завершён</p><h1>'+escapeHtml(activeTest.scoring?.display_raw_scores ? "твой профиль" : (out.topScale?.title||"твой профиль"))+'</h1><p class="result-description">'+escapeHtml(activeTest.scoring?.display_raw_scores ? "баллы по каждому фактору и аспекту" : "наиболее выраженное направление по ответам")+'</p><div class="scale-results">'+
-      out.scales.map(s=>'<div class="scale-result"><div class="scale-result-heading"><strong>'+escapeHtml(s.title)+'</strong><span>'+(activeTest.scoring?.display_raw_scores ? out.profile[s.id].raw+' / '+out.profile[s.id].possible : out.profile[s.id].percent+'%')+'</span></div><div class="progress-track"><div class="progress-fill" style="width:'+out.profile[s.id].percent+'%"></div></div><p>'+escapeHtml(s.description||'')+'</p></div>').join('')+
-      '</div>'+renderDeveloperReport(out)+renderDevQuestionManager()+'<div class="result-actions"><button class="button" id="retry">пройти ещё раз</button></div></section>';
+  if (!isDevEnabled()) return "";
+  const details = outcome.reportDetails || [];
+  const excluded = outcome.excludedQuestions || [];
+  const questionRows = details.map((detail, i) => {
+    const answerRows = detail.selected.map(answer =>
+      '<div class="dev-answer"><span>ответ ' + (answer.index + 1) + ': ' + escapeHtml(answer.text) + '</span><strong>' +
+      (answer.rawScores.length
+        ? answer.rawScores.map(item => escapeHtml(item.label) + ': ' + Number(item.value).toFixed(2).replace(/\.00$/, "")).join(' · ')
+        : 'баллы не заданы') + '</strong></div>'
+    ).join("");
+    return '<div class="dev-question"><strong>' + (i + 1) + '. ' + escapeHtml(detail.questionId) + ' · ' + escapeHtml(detail.questionType) + '</strong>' +
+      '<p class="dev-question-text">' + escapeHtml(detail.question.text) + '</p>' +
+      (answerRows || '<div class="dev-answer">ответ не выбран</div>') +
+      '<span class="dev-method">агрегация: ' + escapeHtml(detail.method) + '</span>' +
+      '<div class="dev-question-total"><span>начислено за вопрос</span>' + renderScoreEntries(detail.scores) + '</div></div>';
+  }).join("");
+  const excludedHtml = excluded.length
+    ? excluded.map(question => '<div class="dev-excluded"><strong>' + escapeHtml(question.id || "без id") + '</strong> · ' +
+      escapeHtml(question.type || "single_choice") + ' · ' + escapeHtml(question.text || "") + ' <span>исключён / скрыт</span></div>').join("")
+    : '<p class="dev-note">исключённых вопросов нет</p>';
+  let finalHtml = "";
+  if (outcome.profile && outcome.scales) {
+    finalHtml = '<h3>итоговые шкалы</h3>' + outcome.scales.map(scale =>
+      '<div class="dev-scale-row"><span>' + escapeHtml(scale.title || scale.id) + '</span><strong>' +
+      Number(outcome.profile[scale.id].raw).toFixed(2) + ' / ' + Number(outcome.profile[scale.id].possible).toFixed(2) +
+      ' · ' + outcome.profile[scale.id].percent + '%</strong></div>'
+    ).join("");
+  } else if (outcome.totals) {
+    finalHtml = '<h3>итоговые категории</h3>' + Object.entries(outcome.totals).map(([key, value]) =>
+      '<div class="dev-scale-row"><span>' + escapeHtml(key) + '</span><strong>' +
+      Number(value).toFixed(2).replace(/\.00$/, "") + '</strong></div>'
+    ).join("");
   } else {
-    const out=calculateLegacyResult(), result=out.result;
-    app.innerHTML='<button class="back-link" id="home">← все тесты</button><section class="result-panel"><p class="eyebrow">тест завершён</p><h1>'+escapeHtml(result?.title||"результат не определён")+'</h1><p class="result-score">'+out.score+' баллов</p><p class="result-description">'+escapeHtml(result?.description||"для этого результата пока не добавлено описание")+'</p>'+renderDevQuestionManager()+'<div class="result-actions"><button class="button" id="retry">пройти ещё раз</button></div></section>';
+    finalHtml = '<h3>итоговая сумма</h3><div class="dev-scale-row"><span>общий балл</span><strong>' +
+      Number(outcome.score || 0) + '</strong></div>';
   }
-  document.getElementById("home").addEventListener("click",renderCatalog);
-  document.getElementById("retry").addEventListener("click",renderTestStart);
-  bindDevQuestionManager();
+  return '<section class="dev-report"><h2>developer tools - отчёт</h2>' +
+    '<p class="dev-note">универсальный протокол расчёта; показаны фактические баллы, использованные движком</p>' +
+    '<h3>вопросы и ответы (' + details.length + ')</h3>' + questionRows +
+    '<h3>промежуточные суммы по направлениям</h3>' + renderScoreEntries(outcome.summary) +
+    finalHtml + '<h3>исключённые или скрытые вопросы (' + excluded.length + ')</h3>' + excludedHtml +
+    '</section>';
+}
+function getRandomAnswerSelection(question) {
+  const answers = question.answers || [];
+  if (!answers.length) throw new Error('У вопроса "' + (question.id || question.text || "без id") + '" нет вариантов ответа');
+  if (question.type !== "multiple_choice") return Math.floor(Math.random() * answers.length);
+  const min = Math.max(0, Math.min(answers.length, Number(question.min_select ?? 1)));
+  const max = Math.max(min, Math.min(answers.length, Number(question.max_select ?? answers.length)));
+  const count = min + Math.floor(Math.random() * (max - min + 1));
+  const indices = Array.from({ length: answers.length }, (_, index) => index);
+  for (let i = indices.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indices[i], indices[j]] = [indices[j], indices[i]];
+  }
+  return indices.slice(0, count);
+}
+function completeWithRandomAnswers() {
+  if (!isDevEnabled()) return;
+  activeQuestions = getVisibleQuestions();
+  if (!activeQuestions.length) return renderTestStart();
+  try {
+    currentQuestion = 0;
+    selectedAnswers = activeQuestions.map(question => getRandomAnswerSelection(question));
+    renderResult();
+  } catch (error) {
+    console.error(error);
+    window.alert(error.message || "не удалось сгенерировать ответы");
+  }
 }
 async function loadTests() {
   try {
