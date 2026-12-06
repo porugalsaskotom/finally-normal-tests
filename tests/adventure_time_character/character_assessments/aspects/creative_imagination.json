@@ -1,0 +1,43 @@
+{
+  "aspect_id": "creative_imagination",
+  "title": "творческое воображение",
+  "parent_factor": "open_mindedness",
+  "definition": "Склонность мыслить нестандартно, придумывать необычные идеи и выходить за рамки привычных схем.",
+  "distinguish_from": [
+    "aesthetic_sensitivity",
+    "intellectual_curiosity"
+  ],
+  "status": "pending",
+  "characters": [
+    {
+      "id": "finn",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "jake",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "princess_bubblegum",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "lumpy_space_princess",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "marceline",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "ice_king",
+      "score": null,
+      "rationale": null
+    }
+  ]
+}

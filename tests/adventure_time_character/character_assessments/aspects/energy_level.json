@@ -1,0 +1,43 @@
+{
+  "aspect_id": "energy_level",
+  "title": "энергичность",
+  "parent_factor": "extraversion",
+  "definition": "Общий уровень активности, бодрости и жизненной энергии, заметный в темпе действий и поведения.",
+  "distinguish_from": [
+    "sociability",
+    "assertiveness"
+  ],
+  "status": "pending",
+  "characters": [
+    {
+      "id": "finn",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "jake",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "princess_bubblegum",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "lumpy_space_princess",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "marceline",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "ice_king",
+      "score": null,
+      "rationale": null
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "aspect_id": "intellectual_curiosity",
+  "title": "интеллектуальное любопытство",
+  "parent_factor": "open_mindedness",
+  "definition": "Интерес к абстрактным идеям, сложным вопросам, знаниям и интеллектуальному исследованию мира.",
+  "distinguish_from": [
+    "aesthetic_sensitivity",
+    "creative_imagination"
+  ],
+  "status": "pending",
+  "characters": [
+    {
+      "id": "finn",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "jake",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "princess_bubblegum",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "lumpy_space_princess",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "marceline",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "ice_king",
+      "score": null,
+      "rationale": null
+    }
+  ]
+}

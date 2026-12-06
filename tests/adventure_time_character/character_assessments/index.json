@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "test_id": "adventure_time_character",
+  "assessment_type": "trait_by_trait_expert_assessment",
+  "assessment_scope": "весь оригинальный сериал adventure time",
+  "score_range": {
+    "min": 0,
+    "max": 1,
+    "step": 0.1
+  },
+  "score_interpretation": "общая шкала выраженности характеристики; не рейтинг, не процентиль и не квота распределения",
+  "roster": [
+    {
+      "id": "finn",
+      "name": "финн",
+      "name_original": "finn the human"
+    },
+    {
+      "id": "jake",
+      "name": "джейк",
+      "name_original": "jake the dog"
+    },
+    {
+      "id": "princess_bubblegum",
+      "name": "принцесса жвачка",
+      "name_original": "princess bubblegum"
+    },
+    {
+      "id": "lumpy_space_princess",
+      "name": "принцесса пупырка",
+      "name_original": "lumpy space princess"
+    },
+    {
+      "id": "marceline",
+      "name": "марселин",
+      "name_original": "marceline the vampire queen"
+    },
+    {
+      "id": "ice_king",
+      "name": "снежный король",
+      "name_original": "ice king"
+    }
+  ],
+  "aspects": [
+    {
+      "id": "sociability",
+      "title": "общительность",
+      "parent_factor": "extraversion",
+      "file": "aspects/sociability.json"
+    },
+    {
+      "id": "assertiveness",
+      "title": "настойчивость",
+      "parent_factor": "extraversion",
+      "file": "aspects/assertiveness.json"
+    },
+    {
+      "id": "energy_level",
+      "title": "энергичность",
+      "parent_factor": "extraversion",
+      "file": "aspects/energy_level.json"
+    },
+    {
+      "id": "compassion",
+      "title": "сочувствие",
+      "parent_factor": "agreeableness",
+      "file": "aspects/compassion.json"
+    },
+    {
+      "id": "respectfulness",
+      "title": "уважительность",
+      "parent_factor": "agreeableness",
+      "file": "aspects/respectfulness.json"
+    },
+    {
+      "id": "trust",
+      "title": "доверие",
+      "parent_factor": "agreeableness",
+      "file": "aspects/trust.json"
+    },
+    {
+      "id": "organization",
+      "title": "организованность",
+      "parent_factor": "conscientiousness",
+      "file": "aspects/organization.json"
+    },
+    {
+      "id": "productiveness",
+      "title": "продуктивность",
+      "parent_factor": "conscientiousness",
+      "file": "aspects/productiveness.json"
+    },
+    {
+      "id": "responsibility",
+      "title": "ответственность",
+      "parent_factor": "conscientiousness",
+      "file": "aspects/responsibility.json"
+    },
+    {
+      "id": "anxiety",
+      "title": "тревожность",
+      "parent_factor": "negative_emotionality",
+      "file": "aspects/anxiety.json"
+    },
+    {
+      "id": "depression",
+      "title": "депрессивность",
+      "parent_factor": "negative_emotionality",
+      "file": "aspects/depression.json"
+    },
+    {
+      "id": "emotional_volatility",
+      "title": "эмоциональная изменчивость",
+      "parent_factor": "negative_emotionality",
+      "file": "aspects/emotional_volatility.json"
+    },
+    {
+      "id": "aesthetic_sensitivity",
+      "title": "эстетические интересы",
+      "parent_factor": "open_mindedness",
+      "file": "aspects/aesthetic_sensitivity.json"
+    },
+    {
+      "id": "intellectual_curiosity",
+      "title": "интеллектуальное любопытство",
+      "parent_factor": "open_mindedness",
+      "file": "aspects/intellectual_curiosity.json"
+    },
+    {
+      "id": "creative_imagination",
+      "title": "творческое воображение",
+      "parent_factor": "open_mindedness",
+      "file": "aspects/creative_imagination.json"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "aspect_id": "sociability",
+  "title": "общительность",
+  "parent_factor": "extraversion",
+  "definition": "Склонность искать и поддерживать социальные контакты, получать удовольствие от общения, легко вступать во взаимодействие и охотно проводить время с другими персонажами.",
+  "distinguish_from": [
+    "assertiveness",
+    "energy_level"
+  ],
+  "status": "in_progress",
+  "characters": [
+    {
+      "id": "finn",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "jake",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "princess_bubblegum",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "lumpy_space_princess",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "marceline",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "ice_king",
+      "score": null,
+      "rationale": null
+    }
+  ]
+}

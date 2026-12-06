@@ -1,0 +1,43 @@
+{
+  "aspect_id": "anxiety",
+  "title": "тревожность",
+  "parent_factor": "negative_emotionality",
+  "definition": "Склонность беспокоиться, ожидать неприятностей и испытывать напряжение перед возможными угрозами.",
+  "distinguish_from": [
+    "depression",
+    "emotional_volatility"
+  ],
+  "status": "pending",
+  "characters": [
+    {
+      "id": "finn",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "jake",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "princess_bubblegum",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "lumpy_space_princess",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "marceline",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "ice_king",
+      "score": null,
+      "rationale": null
+    }
+  ]
+}

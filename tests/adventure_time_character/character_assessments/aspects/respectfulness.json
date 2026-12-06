@@ -1,0 +1,43 @@
+{
+  "aspect_id": "respectfulness",
+  "title": "уважительность",
+  "parent_factor": "agreeableness",
+  "definition": "Склонность относиться к другим с уважением, учитывать их достоинство и избегать грубого обращения.",
+  "distinguish_from": [
+    "compassion",
+    "trust"
+  ],
+  "status": "pending",
+  "characters": [
+    {
+      "id": "finn",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "jake",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "princess_bubblegum",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "lumpy_space_princess",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "marceline",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "ice_king",
+      "score": null,
+      "rationale": null
+    }
+  ]
+}

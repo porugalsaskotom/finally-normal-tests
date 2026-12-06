@@ -1,0 +1,43 @@
+{
+  "aspect_id": "productiveness",
+  "title": "продуктивность",
+  "parent_factor": "conscientiousness",
+  "definition": "Способность начинать дела, поддерживать рабочий темп и доводить задачи до результата.",
+  "distinguish_from": [
+    "organization",
+    "responsibility"
+  ],
+  "status": "pending",
+  "characters": [
+    {
+      "id": "finn",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "jake",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "princess_bubblegum",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "lumpy_space_princess",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "marceline",
+      "score": null,
+      "rationale": null
+    },
+    {
+      "id": "ice_king",
+      "score": null,
+      "rationale": null
+    }
+  ]
+}
