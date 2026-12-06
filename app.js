@@ -383,7 +383,7 @@ function renderDeveloperReport(outcome) {
 }
 function getRandomAnswerSelection(question) {
   const answers = question.answers || [];
-  if (!answers.length) throw new Error('У вопроса "' + (question.id || question.text || "без id") + '" нет вариантов ответа');
+  if (!answers.length) throw new Error('у вопроса "' + (question.id || question.text || "без id") + '" нет вариантов ответа');
   if (question.type !== "multiple_choice") return Math.floor(Math.random() * answers.length);
   const min = Math.max(0, Math.min(answers.length, Number(question.min_select ?? 1)));
   const max = Math.max(min, Math.min(answers.length, Number(question.max_select ?? answers.length)));
