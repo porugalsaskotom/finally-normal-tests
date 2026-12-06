@@ -1492,5 +1492,8 @@
     "name": "BFI-2-S, русская адаптация",
     "citation": "Мишкевич А. М., Щебетенко С. А., Калугин А. Ю., Сото К. Дж., Джон О. П. (2022). Апробация краткой и сверхкраткой версий вопросника Big Five Inventory-2: BFI-2-S и BFI-2-XS",
     "url": "https://www.colby.edu/wp-content/uploads/2022/03/Miskevich_et_al_2022.pdf"
+  },
+  "character_profiles": {
+    "index": "character_profiles/index.json"
   }
 }
