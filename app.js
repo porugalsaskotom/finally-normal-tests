@@ -235,7 +235,32 @@ function buildScoreSummary(reportDetails) {
     summary[entry.key].value += entry.value;
     summary[entry.key].questionCount += 1;
   }));
-  return summary;
+  return applyScoreNormalization(summary);
+}
+function normalizeScore(value, dimension, targetRange = { min: 0, max: 1 }) {
+  const sourceMin = Number(dimension?.source_min);
+  const sourceMax = Number(dimension?.source_max);
+  const targetMin = Number(targetRange?.min ?? 0);
+  const targetMax = Number(targetRange?.max ?? 1);
+  if (!Number.isFinite(sourceMin) || !Number.isFinite(sourceMax) || sourceMax <= sourceMin) return null;
+  let fraction = (Number(value) - sourceMin) / (sourceMax - sourceMin);
+  if (!Number.isFinite(fraction)) return null;
+  fraction = Math.max(0, Math.min(1, fraction));
+  if (dimension.reverse === true) fraction = 1 - fraction;
+  return Number((targetMin + fraction * (targetMax - targetMin)).toFixed(4));
+}
+function applyScoreNormalization(entries) {
+  const config = activeTest.score_normalization;
+  if (!config?.dimensions) return entries;
+  Object.entries(entries || {}).forEach(([key, entry]) => {
+    const dimension = config.dimensions[key];
+    if (!dimension) return;
+    const value = Number(entry.value ?? entry.raw);
+    if (!Number.isFinite(value)) return;
+    const normalized = normalizeScore(value, dimension, config.target_range);
+    if (normalized !== null) entry.normalized = normalized;
+  });
+  return entries;
 }
 function getExcludedQuestions() {
   return (activeTest.questions || []).filter(question =>
@@ -263,10 +288,14 @@ function calculateMultiScaleResult() {
         ? values.reduce((sum, value) => sum + Math.max(0, value), 0)
         : Math.max(0, ...values);
     });
+    const normalizedConfig = activeTest.score_normalization?.dimensions?.[scale.id];
     profile[scale.id] = {
       raw: earned,
       possible,
-      percent: possible ? Math.round(earned / possible * 100) : 0
+      percent: possible ? Math.round(earned / possible * 100) : 0,
+      ...(normalizedConfig ? {
+        normalized: normalizeScore(earned, normalizedConfig, activeTest.score_normalization.target_range)
+      } : {})
     };
   });
   const topScale = [...scales].sort((a, b) => profile[b.id].percent - profile[a.id].percent)[0];
@@ -333,8 +362,9 @@ function renderScoreEntries(entries) {
   const values = Object.values(entries || {});
   if (!values.length) return '<div class="dev-score-empty">баллы не заданы</div>';
   return '<div class="dev-score-list">' + values.map(entry =>
-    '<div class="dev-score-row"><span>' + escapeHtml(entry.label) + ' <small>(' + escapeHtml(entry.kind) + ')</small></span><strong>' +
-    Number(entry.value).toFixed(2).replace(/\.00$/, "") + '</strong></div>'
+    '<div class="dev-score-row"><span>' + escapeHtml(entry.label) + ' <small>(' + escapeHtml(entry.kind) + ')</small>' +
+    (entry.normalized !== undefined ? '<small>нормализовано: ' + Number(entry.normalized).toFixed(4) + '</small>' : '') +
+    '</span><strong>' + Number(entry.value).toFixed(2).replace(/\.00$/, "") + '</strong></div>'
   ).join("") + '</div>';
 }
 function renderDeveloperReport(outcome) {
@@ -363,7 +393,9 @@ function renderDeveloperReport(outcome) {
     finalHtml = '<h3>итоговые шкалы</h3>' + outcome.scales.map(scale =>
       '<div class="dev-scale-row"><span>' + escapeHtml(scale.title || scale.id) + '</span><strong>' +
       Number(outcome.profile[scale.id].raw).toFixed(2) + ' / ' + Number(outcome.profile[scale.id].possible).toFixed(2) +
-      ' · ' + outcome.profile[scale.id].percent + '%</strong></div>'
+      ' · ' + outcome.profile[scale.id].percent + '%' +
+      (outcome.profile[scale.id].normalized !== undefined ? ' · norm ' + Number(outcome.profile[scale.id].normalized).toFixed(4) : '') +
+      '</strong></div>'
     ).join("");
   } else if (outcome.totals) {
     finalHtml = '<h3>итоговые категории</h3>' + Object.entries(outcome.totals).map(([key, value]) =>
