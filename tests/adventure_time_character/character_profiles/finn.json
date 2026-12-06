@@ -5,30 +5,24 @@
   "assessment": {
     "scope": "весь оригинальный сериал",
     "method": "экспертная оценка устойчивых черт персонажа",
-    "note": "оценки отражают интерпретацию персонажа, а не результаты прохождения опросника",
-    "normalization": {
-      "method": "min_max",
-      "source_min": 1,
-      "source_max": 10,
-      "formula": "(value - 1) / 9",
-      "note": "Converted from the initial expert ratings to the canonical 0-1 range."
-    }
+    "scale": "от 0.0 до 1.0 с шагом 0.1",
+    "note": "оценки выставлены непосредственно на общей шкале как экспертная интерпретация персонажа, а не математический перевод прежней оценки от 1 до 10 и не результаты прохождения опросника"
   },
   "scores": {
-    "sociability": 0.8889,
-    "assertiveness": 0.8889,
+    "sociability": 0.9,
+    "assertiveness": 0.9,
     "energy_level": 1,
-    "compassion": 0.8889,
-    "respectfulness": 0.6667,
-    "trust": 0.7778,
-    "organization": 0.3333,
-    "productiveness": 0.8889,
-    "responsibility": 0.8889,
-    "anxiety": 0.5556,
-    "depression": 0.4444,
-    "emotional_volatility": 0.7778,
-    "aesthetic_sensitivity": 0.4444,
-    "intellectual_curiosity": 0.5556,
-    "creative_imagination": 0.5556
+    "compassion": 0.9,
+    "respectfulness": 0.7,
+    "trust": 0.8,
+    "organization": 0.3,
+    "productiveness": 0.9,
+    "responsibility": 0.9,
+    "anxiety": 0.6,
+    "depression": 0.4,
+    "emotional_volatility": 0.8,
+    "aesthetic_sensitivity": 0.4,
+    "intellectual_curiosity": 0.6,
+    "creative_imagination": 0.6
   }
 }
