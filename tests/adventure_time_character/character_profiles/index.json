@@ -7,11 +7,11 @@
     "min": 1,
     "max": 10
   },
-  "score_keys": "aspect ids from the test scales",
   "profiles": [
     {
       "id": "finn",
       "file": "finn.json"
     }
-  ]
+  ],
+  "score_dimension": "aspect"
 }
