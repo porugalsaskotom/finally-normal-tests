@@ -1,0 +1,27 @@
+{
+  "id": "finn",
+  "name": "финн",
+  "name_original": "finn the human",
+  "assessment": {
+    "scope": "весь оригинальный сериал",
+    "method": "экспертная оценка устойчивых черт персонажа",
+    "note": "оценки отражают интерпретацию персонажа, а не результаты прохождения опросника"
+  },
+  "scores": {
+    "sociability": 9,
+    "assertiveness": 9,
+    "energy_level": 10,
+    "compassion": 9,
+    "respectfulness": 7,
+    "trust": 8,
+    "organization": 4,
+    "productiveness": 9,
+    "responsibility": 9,
+    "anxiety": 6,
+    "depression": 5,
+    "emotional_volatility": 8,
+    "aesthetic_sensitivity": 5,
+    "intellectual_curiosity": 6,
+    "creative_imagination": 6
+  }
+}
