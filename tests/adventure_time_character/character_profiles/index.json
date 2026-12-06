@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "test_id": "adventure_time_character",
+  "profile_type": "character_trait_profile",
+  "scoring_method": "bfi_2_s",
+  "score_range": {
+    "min": 1,
+    "max": 10
+  },
+  "score_keys": "aspect ids from the test scales",
+  "profiles": [
+    {
+      "id": "finn",
+      "file": "finn.json"
+    }
+  ]
+}
