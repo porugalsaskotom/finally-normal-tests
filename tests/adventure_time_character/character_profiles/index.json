@@ -16,11 +16,10 @@
     }
   ],
   "score_dimension": "aspect",
-  "score_precision": 4,
+  "score_precision": 1,
   "normalization": {
-    "method": "min_max",
-    "formula": "(value - source_min) / (source_max - source_min)",
-    "reverse_formula": "1 - normalized_value",
-    "note": "Normalized values describe position within the configured score range, not a population percentile."
+    "method": "direct_expert_rating",
+    "step": 0.1,
+    "note": "Character scores are assigned directly on the canonical 0.0-1.0 scale in increments of 0.1. Do not derive them by mechanically converting an earlier rating scale."
   }
 }
