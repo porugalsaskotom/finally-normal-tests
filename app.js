@@ -298,6 +298,16 @@ function calculateMultiScaleResult() {
       } : {})
     };
   });
+  scales.filter(scale => scale.kind === "factor").forEach(factor => {
+    const aspects = scales.filter(scale => scale.kind === "aspect" && scale.parent_id === factor.id);
+    const normalizedValues = aspects.map(aspect => profile[aspect.id]?.normalized)
+      .filter(value => Number.isFinite(value));
+    if (aspects.length && normalizedValues.length === aspects.length) {
+      profile[factor.id].normalized = Number((
+        normalizedValues.reduce((sum, value) => sum + value, 0) / normalizedValues.length
+      ).toFixed(4));
+    }
+  });
   const topScale = [...scales].sort((a, b) => profile[b.id].percent - profile[a.id].percent)[0];
   const reportDetails = activeQuestions.map((question, i) => {
     const method = question.aggregation || activeTest.scoring?.multi_select_aggregation || "average";
