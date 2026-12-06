@@ -49,91 +49,106 @@
       "id": "sociability",
       "title": "общительность (экстраверсия)",
       "description": "аспект фактора экстраверсия",
-      "kind": "aspect"
+      "kind": "aspect",
+      "parent_id": "extraversion"
     },
     {
       "id": "assertiveness",
       "title": "настойчивость (экстраверсия)",
       "description": "аспект фактора экстраверсия",
-      "kind": "aspect"
+      "kind": "aspect",
+      "parent_id": "extraversion"
     },
     {
       "id": "energy_level",
       "title": "энергичность (экстраверсия)",
       "description": "аспект фактора экстраверсия",
-      "kind": "aspect"
+      "kind": "aspect",
+      "parent_id": "extraversion"
     },
     {
       "id": "compassion",
       "title": "сочувствие (доброжелательность)",
       "description": "аспект фактора доброжелательность",
-      "kind": "aspect"
+      "kind": "aspect",
+      "parent_id": "agreeableness"
     },
     {
       "id": "respectfulness",
       "title": "уважительность (доброжелательность)",
       "description": "аспект фактора доброжелательность",
-      "kind": "aspect"
+      "kind": "aspect",
+      "parent_id": "agreeableness"
     },
     {
       "id": "trust",
       "title": "доверие (доброжелательность)",
       "description": "аспект фактора доброжелательность",
-      "kind": "aspect"
+      "kind": "aspect",
+      "parent_id": "agreeableness"
     },
     {
       "id": "organization",
       "title": "организованность (добросовестность)",
       "description": "аспект фактора добросовестность",
-      "kind": "aspect"
+      "kind": "aspect",
+      "parent_id": "conscientiousness"
     },
     {
       "id": "productiveness",
       "title": "продуктивность (добросовестность)",
       "description": "аспект фактора добросовестность",
-      "kind": "aspect"
+      "kind": "aspect",
+      "parent_id": "conscientiousness"
     },
     {
       "id": "responsibility",
       "title": "ответственность (добросовестность)",
       "description": "аспект фактора добросовестность",
-      "kind": "aspect"
+      "kind": "aspect",
+      "parent_id": "conscientiousness"
     },
     {
       "id": "anxiety",
       "title": "тревожность (негативная эмоциональность)",
       "description": "аспект фактора негативная эмоциональность",
-      "kind": "aspect"
+      "kind": "aspect",
+      "parent_id": "negative_emotionality"
     },
     {
       "id": "depression",
       "title": "депрессивность (негативная эмоциональность)",
       "description": "аспект фактора негативная эмоциональность",
-      "kind": "aspect"
+      "kind": "aspect",
+      "parent_id": "negative_emotionality"
     },
     {
       "id": "emotional_volatility",
       "title": "эмоциональная изменчивость (негативная эмоциональность)",
       "description": "аспект фактора негативная эмоциональность",
-      "kind": "aspect"
+      "kind": "aspect",
+      "parent_id": "negative_emotionality"
     },
     {
       "id": "aesthetic_sensitivity",
       "title": "эстетические интересы (открытость опыту)",
       "description": "аспект фактора открытость опыту",
-      "kind": "aspect"
+      "kind": "aspect",
+      "parent_id": "open_mindedness"
     },
     {
       "id": "intellectual_curiosity",
       "title": "интеллектуальное любопытство (открытость опыту)",
       "description": "аспект фактора открытость опыту",
-      "kind": "aspect"
+      "kind": "aspect",
+      "parent_id": "open_mindedness"
     },
     {
       "id": "creative_imagination",
       "title": "творческое воображение (открытость опыту)",
       "description": "аспект фактора открытость опыту",
-      "kind": "aspect"
+      "kind": "aspect",
+      "parent_id": "open_mindedness"
     }
   ],
   "questions": [
