@@ -1495,5 +1495,90 @@
   },
   "character_profiles": {
     "index": "character_profiles/index.json"
+  },
+  "score_normalization": {
+    "method": "min_max",
+    "target_range": {
+      "min": 0,
+      "max": 1
+    },
+    "dimensions": {
+      "sociability": {
+        "source_min": 2,
+        "source_max": 10,
+        "reverse": false
+      },
+      "assertiveness": {
+        "source_min": 2,
+        "source_max": 10,
+        "reverse": false
+      },
+      "energy_level": {
+        "source_min": 2,
+        "source_max": 10,
+        "reverse": false
+      },
+      "compassion": {
+        "source_min": 2,
+        "source_max": 10,
+        "reverse": false
+      },
+      "respectfulness": {
+        "source_min": 2,
+        "source_max": 10,
+        "reverse": false
+      },
+      "trust": {
+        "source_min": 2,
+        "source_max": 10,
+        "reverse": false
+      },
+      "organization": {
+        "source_min": 2,
+        "source_max": 10,
+        "reverse": false
+      },
+      "productiveness": {
+        "source_min": 2,
+        "source_max": 10,
+        "reverse": false
+      },
+      "responsibility": {
+        "source_min": 2,
+        "source_max": 10,
+        "reverse": false
+      },
+      "anxiety": {
+        "source_min": 2,
+        "source_max": 10,
+        "reverse": false
+      },
+      "depression": {
+        "source_min": 2,
+        "source_max": 10,
+        "reverse": false
+      },
+      "emotional_volatility": {
+        "source_min": 2,
+        "source_max": 10,
+        "reverse": false
+      },
+      "aesthetic_sensitivity": {
+        "source_min": 2,
+        "source_max": 10,
+        "reverse": false
+      },
+      "intellectual_curiosity": {
+        "source_min": 2,
+        "source_max": 10,
+        "reverse": false
+      },
+      "creative_imagination": {
+        "source_min": 2,
+        "source_max": 10,
+        "reverse": false
+      }
+    },
+    "note": "Each BFI-2-S aspect is the sum of two items scored 1-5. Reverse-keyed item scores are already applied in the answer scores."
   }
 }
