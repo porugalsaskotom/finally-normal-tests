@@ -408,6 +408,40 @@ function completeWithRandomAnswers() {
     window.alert(error.message || "не удалось сгенерировать ответы");
   }
 }
+function renderResult() {
+  if (activeTest.scales?.length) {
+    const outcome = calculateMultiScaleResult();
+    app.innerHTML = '<button class="back-link" id="home">← все тесты</button><section class="result-panel">' +
+      '<p class="eyebrow">тест завершён</p><h1>' +
+      escapeHtml(activeTest.scoring?.display_raw_scores ? "твой профиль" : (outcome.topScale?.title || "твой профиль")) +
+      '</h1><p class="result-description">' +
+      escapeHtml(activeTest.scoring?.display_raw_scores ? "баллы по каждой шкале" : "наиболее выраженное направление по ответам") +
+      '</p><div class="scale-results">' +
+      outcome.scales.map(scale =>
+        '<div class="scale-result"><div class="scale-result-heading"><strong>' + escapeHtml(scale.title) + '</strong><span>' +
+        (activeTest.scoring?.display_raw_scores
+          ? outcome.profile[scale.id].raw + ' / ' + outcome.profile[scale.id].possible
+          : outcome.profile[scale.id].percent + '%') +
+        '</span></div><div class="progress-track"><div class="progress-fill" style="width:' +
+        outcome.profile[scale.id].percent + '%"></div></div><p>' +
+        escapeHtml(scale.description || scale.desc || '') + '</p></div>'
+      ).join('') +
+      '</div>' + renderDeveloperReport(outcome) + renderDevQuestionManager() +
+      '<div class="result-actions"><button class="button" id="retry">пройти ещё раз</button></div></section>';
+  } else {
+    const outcome = calculateLegacyResult();
+    const result = outcome.result;
+    app.innerHTML = '<button class="back-link" id="home">← все тесты</button><section class="result-panel">' +
+      '<p class="eyebrow">тест завершён</p><h1>' + escapeHtml(result?.title || "результат не определён") +
+      '</h1><p class="result-score">' + Number(outcome.score || 0) + ' баллов</p>' +
+      '<p class="result-description">' + escapeHtml(result?.description || "для этого результата пока не добавлено описание") +
+      '</p>' + renderDeveloperReport(outcome) + renderDevQuestionManager() +
+      '<div class="result-actions"><button class="button" id="retry">пройти ещё раз</button></div></section>';
+  }
+  document.getElementById("home").addEventListener("click", renderCatalog);
+  document.getElementById("retry").addEventListener("click", renderTestStart);
+  bindDevQuestionManager();
+}
 async function loadTests() {
   try {
     const response=await fetch("tests/index.json?v=20261125-2",{cache:"no-store"});
