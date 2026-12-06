@@ -4,8 +4,10 @@
   "profile_type": "character_trait_profile",
   "scoring_method": "bfi_2_s",
   "score_range": {
-    "min": 1,
-    "max": 10
+    "min": 0,
+    "max": 1,
+    "min_meaning": "минимальная выраженность характеристики",
+    "max_meaning": "максимальная выраженность характеристики"
   },
   "profiles": [
     {
@@ -13,5 +15,12 @@
       "file": "finn.json"
     }
   ],
-  "score_dimension": "aspect"
+  "score_dimension": "aspect",
+  "score_precision": 4,
+  "normalization": {
+    "method": "min_max",
+    "formula": "(value - source_min) / (source_max - source_min)",
+    "reverse_formula": "1 - normalized_value",
+    "note": "Normalized values describe position within the configured score range, not a population percentile."
+  }
 }
