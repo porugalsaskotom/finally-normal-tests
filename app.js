@@ -121,7 +121,7 @@ function renderQuestion() {
   const valid = multiple ? selected.length >= (question.min_select ?? 1) : selected !== null;
   const progress = Math.round((currentQuestion + 1) / total * 100);
   const coverStyle = activeTest.assets?.cover
-    ? 'style="background-image:linear-gradient(rgba(35,40,33,.34),rgba(35,40,33,.34)),url(\'' + escapeHtml(assetUrl(activeTest.assets.cover)) + '\')"'
+    ? 'style="background-image:linear-gradient(rgba(242,239,229,.92),rgba(242,239,229,.92)),url(\'' + escapeHtml(assetUrl(activeTest.assets.cover)) + '\')"'
     : "";
   app.innerHTML = '<button class="back-link" id="exit-test">← все тесты</button>' +
     (isDevEnabled() ? '<button class="dev-open" id="open-dev">dev tools</button>' : '') +
