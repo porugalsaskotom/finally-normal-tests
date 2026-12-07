@@ -7,37 +7,37 @@
     "compassion",
     "trust"
   ],
-  "status": "pending",
+  "status": "completed",
   "characters": [
     {
       "id": "finn",
-      "score": null,
-      "rationale": null
+      "score": 0.8,
+      "rationale": "Обычно уважителен и доброжелателен, но бывает горячим, импульсивным и не всегда тактичен."
     },
     {
       "id": "jake",
-      "score": null,
-      "rationale": null
+      "score": 0.8,
+      "rationale": "В целом спокойно и дружелюбно относится к окружающим, редко стремится унизить или задеть."
     },
     {
       "id": "princess_bubblegum",
-      "score": null,
-      "rationale": null
+      "score": 0.6,
+      "rationale": "Может быть вежливой и корректной, но нередко относится к другим свысока, манипулирует ими и пренебрегает их самостоятельностью."
     },
     {
       "id": "lumpy_space_princess",
-      "score": null,
-      "rationale": null
+      "score": 0.3,
+      "rationale": "Часто ведёт себя грубо, высокомерно и капризно, может унижать окружающих и не считаться с ними."
     },
     {
       "id": "marceline",
-      "score": null,
-      "rationale": null
+      "score": 0.7,
+      "rationale": "Обычно не стремится унижать других, но бывает язвительной, провокационной и намеренно задевает людей."
     },
     {
       "id": "ice_king",
-      "score": null,
-      "rationale": null
+      "score": 0.3,
+      "rationale": "Часто нарушает чужие границы, ведёт себя навязчиво и не учитывает желания окружающих."
     }
   ]
 }
