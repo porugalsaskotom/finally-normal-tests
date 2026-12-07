@@ -12,7 +12,9 @@ function escapeHtml(value) {
   })[char]);
 }
 function assetUrl(path, test = activeTest) {
-  return path ? new URL((test?._basePath || "") + path, document.baseURI).href : "";
+  if (!path) return "";
+  if (/^https?:\/\//i.test(path)) return path;
+  return new URL((test?._basePath || "") + path, document.baseURI).href;
 }
 function applyPageBackground(path, test = activeTest) {
   document.body.style.backgroundImage = path
