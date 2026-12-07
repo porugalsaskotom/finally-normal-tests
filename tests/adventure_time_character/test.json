@@ -7,7 +7,9 @@
   "dev_tools": {
     "enabled": true
   },
-  "assets": {},
+  "assets": {
+    "background": "https://images.squarespace-cdn.com/content/v1/54fc8146e4b02a22841f4df7/1503538406982-OOD7PC8BL3DLWBHEFRLW/ke17ZwdGBToddI8pDm48kG9c6HX-eLcjEXS9hf7sO98UqsxRUqqbr1mOJYKfIPR7LoDQ9nXPOjoJoqy81S2I8N_N4V1vUb5AoIIIbLZhVYy7Mythp_T-mtop-vrsUOmeInPi9iDjx9w8K4ZfjXt2dlCIrhKw2glgu8pXKZ4bufztRuxF8q78UjuZ9rDakkgWW07ycm2Trb21kYhaLJjddA/adve.jpg"
+  },
   "scoring": {
     "type": "multi_scale",
     "multi_select_aggregation": "average",
