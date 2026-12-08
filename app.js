@@ -17,9 +17,9 @@ function assetUrl(path, test = activeTest) {
   return new URL((test?._basePath || "") + path, document.baseURI).href;
 }
 function applyPageBackground(path, test = activeTest) {
-  document.body.style.backgroundImage = path
-    ? 'linear-gradient(rgba(243,240,231,.28), rgba(243,240,231,.28)), url("' + assetUrl(path, test) + '")'
-    : "";
+  const background = path || "tests/adventure_time_character/media/images/common/Y5uIIvc2Ur8iRss_peUHrecKCvO1wtj8CzYw-8DUOzviqjOOaB0NMPkCwIB-Xozdovv-syP8qY2WR4u4A91Uz9xC6tQat9bKwWaVNjNyLTdq-XTg4eGy70-xCwD8TZJPrl-r2UV91dB0y8xL7jSeOiTOgrDbWqY-c02Qm6LQF-bm1cvDLAH3GZCZn5e59j_H.jfif";
+  document.body.style.backgroundImage =
+    'linear-gradient(rgba(243,240,231,.28), rgba(243,240,231,.28)), url("' + assetUrl(background, test) + '")';
 }
 function isDevEnabled() { return activeTest?.dev_tools?.enabled === true; }
 function isQuestionHidden(question) {
