@@ -12,7 +12,7 @@ When a task concerns character assessment, character comparisons, or character p
 
 The aspect files in `tests/adventure_time_character/character_assessments/aspects/` are the working source of truth for expert character scores and rationales. Assess all characters trait-by-trait, one aspect at a time. Do not treat `character_profiles/` as the primary assessment workspace; those files are derived character profiles to be assembled or synchronized from the aspect files after the assessments are agreed
 
-Only write scores approved by the user. Use the documented 0.0-1.0 scale in 0.1 increments as an expression scale, not a percentile or quota. When presenting proposed scores, sort characters by descending score for readability; this display order is not a ranking requirement and does not require distinct scores. Preserve rationales and keep unassessed values as null. Follow the universal assessment procedure documented in the assessment README
+Only write scores approved by the user. Use the documented 0.0-1.0 scale in 0.1 increments as an expression scale, not a percentile or quota. When presenting proposed scores, always use a table with exactly these columns: `Персонаж`, `Оценка`, and `Обоснование`. Sort rows by descending score for readability; this display order is not a ranking requirement and does not require distinct scores. Preserve rationales and keep unassessed values as null. Follow the universal assessment procedure documented in the assessment README
 
 Do not add constructs outside the existing 15 BFI-2-S aspects. Read the assessment README for the full method and workflow
 
