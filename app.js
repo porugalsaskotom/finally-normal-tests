@@ -105,9 +105,9 @@ function renderDevQuestionManager() {
 function renderTestStart() {
   const count = getVisibleQuestions().length;
   app.innerHTML = '<button class="back-link" id="catalog">← все тесты</button><section class="result-panel">' +
-    '<p class="eyebrow">тест</p><h1>' + escapeHtml(activeTest.title) + '</h1><p class="result-description">' + escapeHtml(activeTest.description || "") + '</p>' +
+    '<h1>' + escapeHtml(activeTest.title) + '</h1><p class="result-description">' + escapeHtml(activeTest.description || "") + '</p>' +
     '<p class="result-score">' + count + ' вопросов</p>' +
-    (count ? '<div class="start-actions"><button class="button" id="begin">пройти тест</button>' + (isDevEnabled() ? '<button class="button secondary" id="random-complete">закончить тест с рандомными ответами</button>' : '') + '</div>' : '<p class="dev-note">нет активных вопросов - включи хотя бы один вопрос</p>') +
+    (count ? '<div class="start-actions"><button class="button" id="begin">начать тест</button>' + (isDevEnabled() ? '<button class="button secondary" id="random-complete">случайные ответы</button>' : '') + '</div>' : '<p class="dev-note">нет активных вопросов - включи хотя бы один вопрос</p>') +
     (selectedAnswers.length ? '<button class="button secondary" id="resume-test">продолжить прохождение</button>' : '') +
     renderDevQuestionManager() + '</section>';
   document.getElementById("catalog").addEventListener("click", renderCatalog);
