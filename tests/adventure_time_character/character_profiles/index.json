@@ -13,6 +13,26 @@
     {
       "id": "finn",
       "file": "finn.json"
+    },
+    {
+      "id": "jake",
+      "file": "jake.json"
+    },
+    {
+      "id": "princess_bubblegum",
+      "file": "princess_bubblegum.json"
+    },
+    {
+      "id": "lumpy_space_princess",
+      "file": "lumpy_space_princess.json"
+    },
+    {
+      "id": "marceline",
+      "file": "marceline.json"
+    },
+    {
+      "id": "ice_king",
+      "file": "ice_king.json"
     }
   ],
   "score_dimension": "aspect",
