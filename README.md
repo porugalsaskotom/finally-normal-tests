@@ -15,6 +15,7 @@ tests/
   index.json
   test_slug/
     test.json
+    result.js
     character_profiles/
       index.json
       character_id.json
@@ -84,7 +85,8 @@ tests/
 ```js
 window.FinallyNormalTests.registerResultRenderer("my_test", (outcome, context) => {
   return '<h1>твой результат</h1>' +
-    '<p class="result-description">любой текст и любая композиция блоков</p>';
+    '<p class="result-description">любой текст и любая композиция блоков</p>' +
+    '<img class="result-image result-image--portrait" src="' + context.assetUrl("media/images/results/portrait.webp") + '" alt="описание изображения">';
 });
 ```
 
@@ -95,7 +97,7 @@ window.FinallyNormalTests.registerResultRenderer("my_test", (outcome, context) =
 - `context.assetUrl(path)` - путь к ресурсу относительно папки теста
 - `context.scores` - рассчитанные значения профиля или сводки
 
-Можно свободно комбинировать HTML, собственные классы и общие стили проекта. Для изображений доступны базовые классы `result-image`, `result-image--portrait`, `result-image--landscape` и `result-gallery`; при необходимости тест может задать собственную композицию и CSS. Если `result_renderer` не указан, используется стандартное представление результата.
+Можно свободно комбинировать HTML, собственные классы и общие стили проекта: задавать разный размер текста, менять порядок блоков, размещать изображения в любом формате и собирать галереи из нескольких изображений. Для изображений доступны базовые классы `result-image`, `result-image--portrait`, `result-image--landscape` и `result-gallery`; при необходимости тест может задать собственную композицию и CSS. Если `result_renderer` не указан, используется стандартное представление результата.
 
 Кнопки `поделиться` и `повторить` добавляются ядром внизу результата. Кнопка `повторить` сразу запускает новую попытку. Кнопка `поделиться` использует системное меню браузера, а если оно недоступно - копирует ссылку на страницу теста. Полный персональный результат пока не кодируется в ссылке и не сохраняется на сервере.
 
