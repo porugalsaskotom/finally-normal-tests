@@ -1606,5 +1606,5 @@
     "note": "Сопоставляются только 15 аспектов BFI-2-S с одноимёнными аспектами экспертных профилей персонажей."
   },
   "question_order": "random",
-  "result_renderer": "result.js"
+  "result_renderer": "result.js?v=20261210-2"
 }

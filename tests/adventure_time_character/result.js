@@ -7,12 +7,21 @@
     }
     const bestName = context.escapeHtml(best.name || best.id);
     const leastName = context.escapeHtml(least.name || least.id);
+    const bestImage = best.image
+      ? '<img class="character-result-image character-result-image--main" src="' + context.escapeHtml(context.assetUrl(best.image)) + '" alt="' + bestName + '" loading="eager">'
+      : '';
+    const leastImage = least.image
+      ? '<img class="character-result-image character-result-image--least" src="' + context.escapeHtml(context.assetUrl(least.image)) + '" alt="' + leastName + '" loading="lazy">'
+      : '';
     return '<section class="character-match">' +
       '<div class="character-match-main">' +
-        '<div class="character-match-copy"><h1>ты ' + bestName + '</h1></div>' +
-        '<div class="character-portrait-placeholder" role="img" aria-label="место для изображения персонажа"><span>изображение персонажа</span></div>' +
+        '<h1>ты ' + bestName + '</h1>' +
+        bestImage +
       '</div>' +
-      '<p class="character-match-least">меньше всего ты похож на ' + leastName + '</p>' +
+      '<div class="character-match-least">' +
+        '<h2>ты точно не ' + leastName + '</h2>' +
+        leastImage +
+      '</div>' +
       '</section>';
   }
 
