@@ -6,9 +6,13 @@ function renderButton(label, { id = "", className = "", attributes = "" } = {}) 
 }
 window.FinallyNormalTests = window.FinallyNormalTests || {};
 window.FinallyNormalTests.resultRenderers = window.FinallyNormalTests.resultRenderers || {};
-window.FinallyNormalTests.registerResultRenderer = (testId, renderer) => {
+window.FinallyNormalTests.resultShareAdapters = window.FinallyNormalTests.resultShareAdapters || {};
+window.FinallyNormalTests.registerResultRenderer = (testId, renderer, shareAdapter = null) => {
   if (typeof renderer !== "function") throw new TypeError("result renderer must be a function");
   window.FinallyNormalTests.resultRenderers[testId] = renderer;
+  if (shareAdapter && typeof shareAdapter === "object") {
+    window.FinallyNormalTests.resultShareAdapters[testId] = shareAdapter;
+  }
 };
 let tests = [];
 let activeTest = null;
@@ -568,14 +572,74 @@ function renderDefaultResult(outcome) {
     '</h1><p class="result-score">' + Number(outcome.score || 0) + ' баллов</p>' +
     '<p class="result-description">' + escapeHtml(result?.description || "для этого результата пока не добавлено описание") + '</p>';
 }
+function getResultRendererContext(test) {
+  return {
+    test,
+    escapeHtml,
+    assetUrl: path => assetUrl(path, test)
+  };
+}
+function buildShareUrl(test, outcome) {
+  const adapter = window.FinallyNormalTests?.resultShareAdapters?.[test.id];
+  if (!adapter || typeof adapter.createShareData !== "function") {
+    throw new Error("result sharing is not configured for this test");
+  }
+  const data = adapter.createShareData(outcome, getResultRendererContext(test));
+  return window.FinallyNormalTests.ResultSharing.createUrl(test.id, data);
+}
+async function shareUrl(url, title, text) {
+  if (navigator.share) {
+    await navigator.share({ title, text, url });
+    return "shared";
+  }
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(url);
+    return "copied";
+  }
+  throw new Error("sharing is not available in this browser");
+}
+function renderSharedResultPage(test, data) {
+  const adapter = window.FinallyNormalTests?.resultShareAdapters?.[test.id];
+  if (!adapter || typeof adapter.renderSharedResult !== "function") {
+    app.innerHTML = '<section class="result-panel"><h1>ссылка на результат не поддерживается</h1><p class="result-description">для этого теста пока не настроено отображение результатов по ссылке</p><button class="button" id="shared-home">все тесты</button></section>';
+    document.getElementById("shared-home").addEventListener("click", () => {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("share");
+      history.replaceState(null, "", url);
+      renderCatalog();
+    });
+    return;
+  }
+  activeTest = test;
+  applyPageBackground(test.assets?.background, test);
+  const content = adapter.renderSharedResult(data, getResultRendererContext(test));
+  if (typeof content !== "string") throw new Error("shared result renderer must return an HTML string");
+  app.innerHTML = '<section class="result-panel"><div class="result-content">' + content +
+    '</div><div class="result-actions"><button class="button" id="share-current-result">поделиться</button>' +
+    '<button class="button secondary" id="take-test-from-share">пройти тест</button></div>' +
+    '<span class="share-status" id="share-status" role="status" aria-live="polite"></span></section>';
+  document.getElementById("take-test-from-share").addEventListener("click", () => {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("share");
+    history.replaceState(null, "", url);
+    openTest(test.id);
+  });
+  document.getElementById("share-current-result").addEventListener("click", async () => {
+    const status = document.getElementById("share-status");
+    try {
+      const result = await shareUrl(window.location.href, document.title, "мой результат: " + test.title);
+      status.textContent = result === "copied" ? "ссылка скопирована" : "";
+    } catch (error) {
+      if (error.name !== "AbortError") status.textContent = "не удалось поделиться ссылкой";
+    }
+  });
+}
 function renderResult() {
   const outcome = activeTest.scales?.length ? calculateMultiScaleResult() : calculateLegacyResult();
   const customRenderer = window.FinallyNormalTests?.resultRenderers?.[activeTest.id];
   let content = customRenderer
     ? customRenderer(outcome, {
-        test: activeTest,
-        escapeHtml,
-        assetUrl,
+        ...getResultRendererContext(activeTest),
         scores: outcome.profile || outcome.summary || {}
       })
     : renderDefaultResult(outcome);
@@ -592,23 +656,17 @@ function renderResult() {
   document.getElementById("home").addEventListener("click", renderCatalog);
   document.getElementById("retry").addEventListener("click", startTest);
   document.getElementById("share").addEventListener("click", async () => {
-    const shareData = {
-      title: document.title,
-      text: "мой результат: " + (outcome.characterMatches?.[0]?.name || outcome.result?.title || outcome.topScale?.title || activeTest.title),
-      url: window.location.href
-    };
     const status = document.getElementById("share-status");
     try {
-      if (navigator.share) {
-        await navigator.share(shareData);
-      } else if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(shareData.url);
-        status.textContent = "ссылка скопирована";
-      } else {
-        status.textContent = "поделиться не удалось";
-      }
+      const url = buildShareUrl(activeTest, outcome);
+      const result = await shareUrl(
+        url,
+        document.title,
+        "мой результат: " + (outcome.characterMatches?.[0]?.name || outcome.result?.title || outcome.topScale?.title || activeTest.title)
+      );
+      status.textContent = result === "copied" ? "ссылка скопирована" : "";
     } catch (error) {
-      if (error.name !== "AbortError") status.textContent = "поделиться не удалось";
+      if (error.name !== "AbortError") status.textContent = "не удалось создать ссылку на результат";
     }
   });
   bindDevQuestionManager();
@@ -626,7 +684,17 @@ async function loadTests() {
       await loadTestExtensions(test);
       return test;
     }));
-    renderCatalog();
+    const shared = window.FinallyNormalTests.ResultSharing.readFromUrl();
+    if (shared) {
+      const sharedTest = tests.find(test => test.id === shared.test_id);
+      if (!sharedTest) {
+        app.innerHTML = '<div class="empty-state">тест из этой ссылки не найден</div>';
+        return;
+      }
+      renderSharedResultPage(sharedTest, shared.data);
+    } else {
+      renderCatalog();
+    }
   } catch(error) {
     console.error(error);
     app.innerHTML='<div class="empty-state">не удалось загрузить тесты - попробуйте обновить страницу</div>';
