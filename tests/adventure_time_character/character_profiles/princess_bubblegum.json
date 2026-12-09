@@ -1,0 +1,28 @@
+{
+  "id": "princess_bubblegum",
+  "name": "принцесса жвачка",
+  "name_original": "princess bubblegum",
+  "assessment": {
+    "scope": "весь оригинальный сериал",
+    "method": "экспертная оценка устойчивых черт персонажа",
+    "scale": "от 0.0 до 1.0 с шагом 0.1",
+    "note": "оценки выставлены непосредственно на общей шкале как экспертная интерпретация персонажа, а не математический перевод прежней оценки от 1 до 10 и не результаты прохождения опросника"
+  },
+  "scores": {
+    "sociability": 0.4,
+    "assertiveness": 0.9,
+    "energy_level": 0.7,
+    "compassion": 0.5,
+    "respectfulness": 0.6,
+    "trust": 0.3,
+    "organization": 1,
+    "productiveness": 1,
+    "responsibility": 0.9,
+    "anxiety": 0.6,
+    "depression": 0.3,
+    "emotional_volatility": 0.1,
+    "aesthetic_sensitivity": 0.4,
+    "intellectual_curiosity": 1,
+    "creative_imagination": 0.7
+  }
+}
