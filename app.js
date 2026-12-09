@@ -585,7 +585,7 @@ function renderResult() {
     '<section class="result-panel"><div class="result-content">' + content +
     renderDeveloperReport(outcome) + renderDevQuestionManager() +
     '</div><div class="result-actions">' +
-    renderButton("поделиться", { id: "share", className: "secondary" }) +
+    renderButton("поделиться", { id: "share" }) +
     renderButton("повторить", { id: "retry" }) +
     '</div><span class="share-status" id="share-status" role="status" aria-live="polite"></span></section>';
 
@@ -594,7 +594,7 @@ function renderResult() {
   document.getElementById("share").addEventListener("click", async () => {
     const shareData = {
       title: document.title,
-      text: "мой результат: " + activeTest.title,
+      text: "мой результат: " + (outcome.characterMatches?.[0]?.name || outcome.result?.title || outcome.topScale?.title || activeTest.title),
       url: window.location.href
     };
     const status = document.getElementById("share-status");
