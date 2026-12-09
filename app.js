@@ -1,4 +1,15 @@
 const app = document.getElementById("app");
+function renderButton(label, { id = "", className = "", attributes = "" } = {}) {
+  return '<button class="button' + (className ? " " + className : "") + '"' +
+    (id ? ' id="' + escapeHtml(id) + '"' : "") + (attributes ? " " + attributes : "") + '>' +
+    escapeHtml(label) + '</button>';
+}
+window.FinallyNormalTests = window.FinallyNormalTests || {};
+window.FinallyNormalTests.resultRenderers = window.FinallyNormalTests.resultRenderers || {};
+window.FinallyNormalTests.registerResultRenderer = (testId, renderer) => {
+  if (typeof renderer !== "function") throw new TypeError("result renderer must be a function");
+  window.FinallyNormalTests.resultRenderers[testId] = renderer;
+};
 let tests = [];
 let activeTest = null;
 let activeQuestions = [];
@@ -38,6 +49,13 @@ async function loadTestExtensions(test) {
     await loadScriptOnce("core/scoring/scoring_adapter.js", test);
     await loadScriptOnce("core/profile_matching/euclidean.js", test);
     await loadScriptOnce(test.scoring.adapter, test);
+  }
+
+  if (test.result_renderer) {
+    await loadScriptOnce(test.result_renderer, test);
+    if (typeof window.FinallyNormalTests?.resultRenderers?.[test.id] !== "function") {
+      throw new Error("result renderer is not registered for test: " + test.id);
+    }
   }
 
   if (test.character_profiles?.index) {
@@ -86,7 +104,7 @@ function renderCatalog() {
       '<article class="test-card" ' + (test.assets?.card_background ? 'style="background-image:url(\'' + escapeHtml(assetUrl(test.assets.card_background, test)) + '\')"' : "") + '>' +
       '<div class="test-card-content"><h2>' + escapeHtml(test.title) + '</h2><p>' + escapeHtml(test.description) + '</p>' +
       '<div class="meta">' + test.questions.filter(q => q.hidden !== true).length + ' вопросов · ' + escapeHtml(test.duration || "время не указано") + '</div></div>' +
-      '<button class="button" data-start="' + escapeHtml(test.id) + '">начать тест</button></article>'
+      renderButton("начать", { attributes: 'data-start="' + escapeHtml(test.id) + '"' }) + '</article>'
     ).join("") : '<div class="empty-state">пока нет опубликованных тестов</div>') + '</section>';
   app.querySelectorAll("[data-start]").forEach(button => button.addEventListener("click", () => openTest(button.dataset.start)));
 }
@@ -117,7 +135,7 @@ function renderTestStart() {
   app.innerHTML = '<button class="back-link" id="catalog">← все тесты</button><section class="result-panel">' +
     '<h1>' + escapeHtml(activeTest.title) + '</h1><p class="result-description">' + escapeHtml(activeTest.description || "") + '</p>' +
     '<p class="result-score">' + count + ' вопросов</p>' +
-    (count ? '<div class="start-actions"><button class="button" id="begin">начать тест</button>' + (isDevEnabled() ? '<button class="button secondary" id="random-complete">случайные ответы</button>' : '') + '</div>' : '<p class="dev-note">нет активных вопросов - включи хотя бы один вопрос</p>') +
+    (count ? '<div class="start-actions">' + renderButton("начать", { id: "begin" }) + (isDevEnabled() ? renderButton("случайные ответы", { id: "random-complete", className: "secondary" }) : '') + '</div>' : '<p class="dev-note">нет активных вопросов - включи хотя бы один вопрос</p>') +
     (selectedAnswers.length ? '<button class="button secondary" id="resume-test">продолжить прохождение</button>' : '') +
     renderDevQuestionManager() + '</section>';
   document.getElementById("catalog").addEventListener("click", renderCatalog);
@@ -527,42 +545,13 @@ function completeWithRandomAnswers() {
     window.alert(error.message || "не удалось сгенерировать ответы");
   }
 }
-function renderCharacterMatches(outcome) {
-  if (!activeTest.profile_matching) return "";
-  const matches = outcome.characterMatches || [];
-  if (!matches.length) {
-    return '<section class="character-match"><h2>не получилось определить персонажа</h2></section>';
-  }
-
-  const best = matches[0];
-  const least = matches[matches.length - 1];
-  return '<section class="character-match">' +
-    '<div class="character-match-main">' +
-      '<div class="character-match-copy"><h2>ты ' + escapeHtml(best.name || best.id) + '</h2></div>' +
-      '<div class="character-portrait-placeholder" role="img" aria-label="место для изображения персонажа"><span>изображение персонажа</span></div>' +
-    '</div>' +
-    '<p class="character-match-least">меньше всего ты похож на ' + escapeHtml(least.name || least.id) + '</p>' +
-    '</section>';
-}
-function renderResult() {
-  if (activeTest.profile_matching && activeTest.scoring?.adapter) {
-    const outcome = calculateMultiScaleResult();
-    app.innerHTML = '<button class="back-link" id="home">← все тесты</button><section class="result-panel">' +
-      renderCharacterMatches(outcome) + renderDeveloperReport(outcome) + renderDevQuestionManager() +
-      '<div class="result-actions"><button class="button" id="retry">пройти ещё раз</button></div></section>';
-    document.getElementById("home").addEventListener("click", renderCatalog);
-    document.getElementById("retry").addEventListener("click", renderTestStart);
-    bindDevQuestionManager();
-    return;
-  }
+function renderDefaultResult(outcome) {
   if (activeTest.scales?.length) {
-    const outcome = calculateMultiScaleResult();
-    app.innerHTML = '<button class="back-link" id="home">← все тесты</button><section class="result-panel">' +
-      '<p class="eyebrow">тест завершён</p><h1>' +
+    return '<p class="eyebrow">тест завершён</p><h1>' +
       escapeHtml(activeTest.scoring?.display_raw_scores ? "твой профиль" : (outcome.topScale?.title || "твой профиль")) +
       '</h1><p class="result-description">' +
       escapeHtml(activeTest.scoring?.display_raw_scores ? "баллы по каждой шкале" : "наиболее выраженное направление по ответам") +
-      '</p>' + renderCharacterMatches(outcome) + '<div class="scale-results">' +
+      '</p><div class="scale-results">' +
       outcome.scales.map(scale =>
         '<div class="scale-result"><div class="scale-result-heading"><strong>' + escapeHtml(scale.title) + '</strong><span>' +
         (activeTest.scoring?.display_raw_scores
@@ -571,30 +560,66 @@ function renderResult() {
         '</span></div><div class="progress-track"><div class="progress-fill" style="width:' +
         outcome.profile[scale.id].percent + '%"></div></div><p>' +
         escapeHtml(scale.description || scale.desc || '') + '</p></div>'
-      ).join('') +
-      '</div>' + renderDeveloperReport(outcome) + renderDevQuestionManager() +
-      '<div class="result-actions"><button class="button" id="retry">пройти ещё раз</button></div></section>';
-  } else {
-    const outcome = calculateLegacyResult();
-    const result = outcome.result;
-    app.innerHTML = '<button class="back-link" id="home">← все тесты</button><section class="result-panel">' +
-      '<p class="eyebrow">тест завершён</p><h1>' + escapeHtml(result?.title || "результат не определён") +
-      '</h1><p class="result-score">' + Number(outcome.score || 0) + ' баллов</p>' +
-      '<p class="result-description">' + escapeHtml(result?.description || "для этого результата пока не добавлено описание") +
-      '</p>' + renderDeveloperReport(outcome) + renderDevQuestionManager() +
-      '<div class="result-actions"><button class="button" id="retry">пройти ещё раз</button></div></section>';
+      ).join('') + '</div>';
   }
+
+  const result = outcome.result;
+  return '<p class="eyebrow">тест завершён</p><h1>' + escapeHtml(result?.title || "результат не определён") +
+    '</h1><p class="result-score">' + Number(outcome.score || 0) + ' баллов</p>' +
+    '<p class="result-description">' + escapeHtml(result?.description || "для этого результата пока не добавлено описание") + '</p>';
+}
+function renderResult() {
+  const outcome = activeTest.scales?.length ? calculateMultiScaleResult() : calculateLegacyResult();
+  const customRenderer = window.FinallyNormalTests?.resultRenderers?.[activeTest.id];
+  let content = customRenderer
+    ? customRenderer(outcome, {
+        test: activeTest,
+        escapeHtml,
+        assetUrl,
+        scores: outcome.profile || outcome.summary || {}
+      })
+    : renderDefaultResult(outcome);
+
+  if (typeof content !== "string") throw new Error("result renderer must return an HTML string");
+  app.innerHTML = '<button class="back-link" id="home">← все тесты</button>' +
+    '<section class="result-panel"><div class="result-content">' + content +
+    renderDeveloperReport(outcome) + renderDevQuestionManager() +
+    '</div><div class="result-actions">' +
+    renderButton("поделиться", { id: "share", className: "secondary" }) +
+    renderButton("повторить", { id: "retry" }) +
+    '</div><span class="share-status" id="share-status" role="status" aria-live="polite"></span></section>';
+
   document.getElementById("home").addEventListener("click", renderCatalog);
-  document.getElementById("retry").addEventListener("click", renderTestStart);
+  document.getElementById("retry").addEventListener("click", startTest);
+  document.getElementById("share").addEventListener("click", async () => {
+    const shareData = {
+      title: document.title,
+      text: "мой результат: " + activeTest.title,
+      url: window.location.href
+    };
+    const status = document.getElementById("share-status");
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(shareData.url);
+        status.textContent = "ссылка скопирована";
+      } else {
+        status.textContent = "поделиться не удалось";
+      }
+    } catch (error) {
+      if (error.name !== "AbortError") status.textContent = "поделиться не удалось";
+    }
+  });
   bindDevQuestionManager();
 }
 async function loadTests() {
   try {
-    const response=await fetch("tests/index.json?v=20261210-1",{cache:"no-store"});
+    const response=await fetch("tests/index.json?v=20261210-2",{cache:"no-store"});
     if(!response.ok) throw new Error("test index could not be loaded");
     const index=await response.json();
     tests=await Promise.all((index.tests||[]).map(async path=>{
-      const file=await fetch("tests/"+path+"?v=20261210-1",{cache:"no-store"});
+      const file=await fetch("tests/"+path+"?v=20261210-2",{cache:"no-store"});
       if(!file.ok) throw new Error("test file could not be loaded: "+path);
       const test=await file.json();
       test._basePath="tests/"+path.slice(0,path.lastIndexOf("/")+1);
