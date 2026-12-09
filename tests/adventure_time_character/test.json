@@ -15,7 +15,8 @@
     "type": "multi_scale",
     "multi_select_aggregation": "average",
     "display_raw_scores": true,
-    "method": "bfi_2_s"
+    "method": "bfi_2_s",
+    "adapter": "scoring/adventure_time_adapter.js"
   },
   "scales": [
     {
@@ -1598,5 +1599,10 @@
       }
     },
     "note": "Each BFI-2-S aspect is the sum of two items scored 1-5. Reverse-keyed item scores are already applied in the answer scores."
+  },
+  "profile_matching": {
+    "method": "euclidean",
+    "dimensions": "aspect",
+    "note": "Сопоставляются только 15 аспектов BFI-2-S с одноимёнными аспектами экспертных профилей персонажей."
   }
 }

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://porugalsaskotom.github.io/finally-normal-tests/core/scoring/profile_schema.json",
+  "title": "Normalized multidimensional profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "score_range",
+    "scores"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "score_range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max"],
+      "properties": {
+        "min": { "const": 0 },
+        "max": { "const": 1 }
+      }
+    },
+    "scores": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    }
+  }
+}

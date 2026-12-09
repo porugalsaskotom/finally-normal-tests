@@ -16,6 +16,44 @@ function assetUrl(path, test = activeTest) {
   if (/^https?:\/\//i.test(path)) return path;
   return new URL((test?._basePath || "") + path, document.baseURI).href;
 }
+
+const loadedScriptPromises = new Map();
+function loadScriptOnce(path, test) {
+  const url = assetUrl(path, test);
+  if (loadedScriptPromises.has(url)) return loadedScriptPromises.get(url);
+  const promise = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = url;
+    script.async = false;
+    script.onload = resolve;
+    script.onerror = () => reject(new Error("could not load script: " + path));
+    document.head.appendChild(script);
+  });
+  loadedScriptPromises.set(url, promise);
+  return promise;
+}
+async function loadTestExtensions(test) {
+  if (test.scoring?.adapter) {
+    await loadScriptOnce("core/scoring/normalization.js", test);
+    await loadScriptOnce("core/scoring/scoring_adapter.js", test);
+    await loadScriptOnce("core/profile_matching/euclidean.js", test);
+    await loadScriptOnce(test.scoring.adapter, test);
+  }
+
+  if (test.character_profiles?.index) {
+    const indexResponse = await fetch(assetUrl(test.character_profiles.index, test), { cache: "no-store" });
+    if (!indexResponse.ok) throw new Error("character profile index could not be loaded");
+    const profileIndex = await indexResponse.json();
+    test._characterProfileDimensions = (test.scales || [])
+      .filter(scale => profileIndex.score_dimension === "aspect" ? scale.kind === "aspect" : true)
+      .map(scale => scale.id);
+    test._characterProfiles = await Promise.all((profileIndex.profiles || []).map(async entry => {
+      const response = await fetch(assetUrl("character_profiles/" + entry.file, test), { cache: "no-store" });
+      if (!response.ok) throw new Error("character profile could not be loaded: " + entry.file);
+      return response.json();
+    }));
+  }
+}
 function applyPageBackground(path, test = activeTest) {
   const background = path || "tests/adventure_time_character/media/images/common/Y5uIIvc2Ur8iRss_peUHrecKCvO1wtj8CzYw-8DUOzviqjOOaB0NMPkCwIB-Xozdovv-syP8qY2WR4u4A91Uz9xC6tQat9bKwWaVNjNyLTdq-XTg4eGy70-xCwD8TZJPrl-r2UV91dB0y8xL7jSeOiTOgrDbWqY-c02Qm6LQF-bm1cvDLAH3GZCZn5e59j_H.jfif";
   document.body.style.backgroundImage =
@@ -300,6 +338,33 @@ function calculateMultiScaleResult() {
       } : {})
     };
   });
+  let characterMatches = null;
+  let characterMatchError = null;
+  if (activeTest.scoring?.adapter && activeTest.profile_matching) {
+    try {
+      const Adapter = window.FinallyNormalTests?.AdventureTime?.AdventureTimeScoringAdapter;
+      if (typeof Adapter !== "function") throw new Error("test scoring adapter is not available");
+      const dimensions = activeTest._characterProfileDimensions || scales
+        .filter(scale => scale.kind === "aspect").map(scale => scale.id);
+      const adapter = new Adapter();
+      const userProfile = adapter.getProfile(selectedAnswers, activeTest.score_normalization, {
+        questions: activeQuestions,
+        dimensions
+      });
+      characterMatches = window.FinallyNormalTests.ProfileMatching.matchProfiles(
+        userProfile,
+        activeTest._characterProfiles || [],
+        dimensions
+      );
+      dimensions.forEach(id => {
+        if (profile[id]) profile[id].normalized = userProfile.scores[id];
+      });
+    } catch (error) {
+      characterMatchError = error.message;
+      console.warn("Adventure Time character matching unavailable:", error);
+    }
+  }
+
   scales.filter(scale => scale.kind === "factor").forEach(factor => {
     const aspects = scales.filter(scale => scale.kind === "aspect" && scale.parent_id === factor.id);
     const normalizedValues = aspects.map(aspect => profile[aspect.id]?.normalized)
@@ -326,7 +391,7 @@ function calculateMultiScaleResult() {
     return report;
   });
   return {
-    scales, details, profile, topScale, reportDetails,
+    scales, details, profile, topScale, reportDetails, characterMatches, characterMatchError,
     summary: buildScoreSummary(reportDetails),
     excludedQuestions: getExcludedQuestions()
   };
@@ -452,6 +517,25 @@ function completeWithRandomAnswers() {
     window.alert(error.message || "не удалось сгенерировать ответы");
   }
 }
+function renderCharacterMatches(outcome) {
+  if (!activeTest.profile_matching) return "";
+  const matches = outcome.characterMatches || [];
+  if (!matches.length) {
+    return '<section class="character-match"><p class="eyebrow">сопоставление с персонажами</p>' +
+      '<p class="result-description">для сопоставления нужны все 30 вопросов - проверь, что ни один вопрос не скрыт</p></section>';
+  }
+
+  const best = matches[0];
+  return '<section class="character-match"><p class="eyebrow">твой персонаж</p>' +
+    '<h2>' + escapeHtml(best.name || best.id) + '</h2>' +
+    '<p class="result-description">ближе всего твой профиль к этому персонажу</p>' +
+    '<div class="character-match-list">' + matches.map((match, index) =>
+      '<div class="character-match-row"><span>' + (index + 1) + '. ' +
+      escapeHtml(match.name || match.id) + '</span><strong>' +
+      Math.round(match.similarity * 100) + '%</strong></div>'
+    ).join("") + '</div>' +
+    '<p class="dev-note">процент показывает математическую близость профилей, а не вероятность</p></section>';
+}
 function renderResult() {
   if (activeTest.scales?.length) {
     const outcome = calculateMultiScaleResult();
@@ -460,7 +544,7 @@ function renderResult() {
       escapeHtml(activeTest.scoring?.display_raw_scores ? "твой профиль" : (outcome.topScale?.title || "твой профиль")) +
       '</h1><p class="result-description">' +
       escapeHtml(activeTest.scoring?.display_raw_scores ? "баллы по каждой шкале" : "наиболее выраженное направление по ответам") +
-      '</p><div class="scale-results">' +
+      '</p>' + renderCharacterMatches(outcome) + '<div class="scale-results">' +
       outcome.scales.map(scale =>
         '<div class="scale-result"><div class="scale-result-heading"><strong>' + escapeHtml(scale.title) + '</strong><span>' +
         (activeTest.scoring?.display_raw_scores
@@ -496,6 +580,7 @@ async function loadTests() {
       if(!file.ok) throw new Error("test file could not be loaded: "+path);
       const test=await file.json();
       test._basePath="tests/"+path.slice(0,path.lastIndexOf("/")+1);
+      await loadTestExtensions(test);
       return test;
     }));
     renderCatalog();
