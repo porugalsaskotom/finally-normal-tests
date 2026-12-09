@@ -1,0 +1,28 @@
+{
+  "id": "marceline",
+  "name": "марселин",
+  "name_original": "marceline the vampire queen",
+  "assessment": {
+    "scope": "весь оригинальный сериал",
+    "method": "экспертная оценка устойчивых черт персонажа",
+    "scale": "от 0.0 до 1.0 с шагом 0.1",
+    "note": "оценки выставлены непосредственно на общей шкале как экспертная интерпретация персонажа, а не математический перевод прежней оценки от 1 до 10 и не результаты прохождения опросника"
+  },
+  "scores": {
+    "sociability": 0.6,
+    "assertiveness": 0.8,
+    "energy_level": 0.6,
+    "compassion": 0.8,
+    "respectfulness": 0.7,
+    "trust": 0.4,
+    "organization": 0.5,
+    "productiveness": 0.7,
+    "responsibility": 0.7,
+    "anxiety": 0.4,
+    "depression": 0.7,
+    "emotional_volatility": 0.6,
+    "aesthetic_sensitivity": 1,
+    "intellectual_curiosity": 0.5,
+    "creative_imagination": 0.8
+  }
+}
