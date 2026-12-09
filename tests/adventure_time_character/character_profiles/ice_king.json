@@ -1,0 +1,28 @@
+{
+  "id": "ice_king",
+  "name": "снежный король",
+  "name_original": "ice king",
+  "assessment": {
+    "scope": "весь оригинальный сериал",
+    "method": "экспертная оценка устойчивых черт персонажа",
+    "scale": "от 0.0 до 1.0 с шагом 0.1",
+    "note": "оценки выставлены непосредственно на общей шкале как экспертная интерпретация персонажа, а не математический перевод прежней оценки от 1 до 10 и не результаты прохождения опросника"
+  },
+  "scores": {
+    "sociability": 0.8,
+    "assertiveness": 0.5,
+    "energy_level": 0.8,
+    "compassion": 0.3,
+    "respectfulness": 0.3,
+    "trust": 0.7,
+    "organization": 0.1,
+    "productiveness": 0.4,
+    "responsibility": 0.1,
+    "anxiety": 0.7,
+    "depression": 0.6,
+    "emotional_volatility": 0.9,
+    "aesthetic_sensitivity": 0.7,
+    "intellectual_curiosity": 0.4,
+    "creative_imagination": 0.9
+  }
+}
