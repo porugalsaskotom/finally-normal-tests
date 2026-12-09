@@ -531,26 +531,30 @@ function renderCharacterMatches(outcome) {
   if (!activeTest.profile_matching) return "";
   const matches = outcome.characterMatches || [];
   if (!matches.length) {
-    return '<section class="character-match"><p class="eyebrow">твой персонаж</p>' +
-      '<p class="result-description">для сопоставления нужны все 30 вопросов - проверь, что ни один вопрос не скрыт</p></section>';
+    return '<section class="character-match"><h2>не получилось определить персонажа</h2></section>';
   }
 
   const best = matches[0];
   const least = matches[matches.length - 1];
   return '<section class="character-match">' +
     '<div class="character-match-main">' +
-      '<div class="character-match-copy"><p class="eyebrow">ты больше всего похож на</p>' +
-      '<h2>' + escapeHtml(best.name || best.id) + '</h2>' +
-      '<p class="result-description">из всех персонажей твой профиль ближе всего к этому</p></div>' +
+      '<div class="character-match-copy"><h2>ты ' + escapeHtml(best.name || best.id) + '</h2></div>' +
       '<div class="character-portrait-placeholder" role="img" aria-label="место для изображения персонажа"><span>изображение персонажа</span></div>' +
     '</div>' +
-    '<div class="character-match-least"><p class="eyebrow">а меньше всего ты похож на</p>' +
-      '<h3>' + escapeHtml(least.name || least.id) + '</h3>' +
-    '</div>' +
-    '<p class="dev-note">сопоставление основано на математической близости профилей по 15 аспектам личности</p>' +
+    '<p class="character-match-least">меньше всего ты похож на ' + escapeHtml(least.name || least.id) + '</p>' +
     '</section>';
 }
 function renderResult() {
+  if (activeTest.profile_matching && activeTest.scoring?.adapter) {
+    const outcome = calculateMultiScaleResult();
+    app.innerHTML = '<button class="back-link" id="home">← все тесты</button><section class="result-panel">' +
+      renderCharacterMatches(outcome) + renderDeveloperReport(outcome) + renderDevQuestionManager() +
+      '<div class="result-actions"><button class="button" id="retry">пройти ещё раз</button></div></section>';
+    document.getElementById("home").addEventListener("click", renderCatalog);
+    document.getElementById("retry").addEventListener("click", renderTestStart);
+    bindDevQuestionManager();
+    return;
+  }
   if (activeTest.scales?.length) {
     const outcome = calculateMultiScaleResult();
     app.innerHTML = '<button class="back-link" id="home">← все тесты</button><section class="result-panel">' +
