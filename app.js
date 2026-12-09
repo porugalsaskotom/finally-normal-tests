@@ -531,20 +531,24 @@ function renderCharacterMatches(outcome) {
   if (!activeTest.profile_matching) return "";
   const matches = outcome.characterMatches || [];
   if (!matches.length) {
-    return '<section class="character-match"><p class="eyebrow">сопоставление с персонажами</p>' +
+    return '<section class="character-match"><p class="eyebrow">твой персонаж</p>' +
       '<p class="result-description">для сопоставления нужны все 30 вопросов - проверь, что ни один вопрос не скрыт</p></section>';
   }
 
   const best = matches[0];
-  return '<section class="character-match"><p class="eyebrow">твой персонаж</p>' +
-    '<h2>' + escapeHtml(best.name || best.id) + '</h2>' +
-    '<p class="result-description">ближе всего твой профиль к этому персонажу</p>' +
-    '<div class="character-match-list">' + matches.map((match, index) =>
-      '<div class="character-match-row"><span>' + (index + 1) + '. ' +
-      escapeHtml(match.name || match.id) + '</span><strong>' +
-      Math.round(match.similarity * 100) + '%</strong></div>'
-    ).join("") + '</div>' +
-    '<p class="dev-note">процент показывает математическую близость профилей, а не вероятность</p></section>';
+  const least = matches[matches.length - 1];
+  return '<section class="character-match">' +
+    '<div class="character-match-main">' +
+      '<div class="character-match-copy"><p class="eyebrow">ты больше всего похож на</p>' +
+      '<h2>' + escapeHtml(best.name || best.id) + '</h2>' +
+      '<p class="result-description">из всех персонажей твой профиль ближе всего к этому</p></div>' +
+      '<div class="character-portrait-placeholder" role="img" aria-label="место для изображения персонажа"><span>изображение персонажа</span></div>' +
+    '</div>' +
+    '<div class="character-match-least"><p class="eyebrow">а меньше всего ты похож на</p>' +
+      '<h3>' + escapeHtml(least.name || least.id) + '</h3>' +
+    '</div>' +
+    '<p class="dev-note">сопоставление основано на математической близости профилей по 15 аспектам личности</p>' +
+    '</section>';
 }
 function renderResult() {
   if (activeTest.scales?.length) {
