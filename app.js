@@ -19,7 +19,7 @@ function assetUrl(path, test = activeTest) {
 
 const loadedScriptPromises = new Map();
 function loadScriptOnce(path, test) {
-  const url = assetUrl(path, test);
+  const url = path.startsWith("core/") ? new URL(path, document.baseURI).href : assetUrl(path, test);
   if (loadedScriptPromises.has(url)) return loadedScriptPromises.get(url);
   const promise = new Promise((resolve, reject) => {
     const script = document.createElement("script");
