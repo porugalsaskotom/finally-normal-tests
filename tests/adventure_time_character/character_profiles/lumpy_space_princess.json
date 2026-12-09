@@ -1,0 +1,28 @@
+{
+  "id": "lumpy_space_princess",
+  "name": "принцесса пупырка",
+  "name_original": "lumpy space princess",
+  "assessment": {
+    "scope": "весь оригинальный сериал",
+    "method": "экспертная оценка устойчивых черт персонажа",
+    "scale": "от 0.0 до 1.0 с шагом 0.1",
+    "note": "оценки выставлены непосредственно на общей шкале как экспертная интерпретация персонажа, а не математический перевод прежней оценки от 1 до 10 и не результаты прохождения опросника"
+  },
+  "scores": {
+    "sociability": 0.7,
+    "assertiveness": 0.7,
+    "energy_level": 0.6,
+    "compassion": 0.4,
+    "respectfulness": 0.3,
+    "trust": 0.5,
+    "organization": 0.2,
+    "productiveness": 0.3,
+    "responsibility": 0.2,
+    "anxiety": 0.5,
+    "depression": 0.6,
+    "emotional_volatility": 0.9,
+    "aesthetic_sensitivity": 0.7,
+    "intellectual_curiosity": 0.1,
+    "creative_imagination": 0.6
+  }
+}
