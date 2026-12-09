@@ -66,6 +66,16 @@ function isQuestionHidden(question) {
 function getVisibleQuestions() {
   return (activeTest?.questions || []).filter(question => !isQuestionHidden(question));
 }
+function getQuestionsForAttempt() {
+  const questions = getVisibleQuestions();
+  if (activeTest?.question_order !== "random") return questions;
+  const shuffled = [...questions];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
 function renderCatalog() {
   activeTest = null;
   activeQuestions = [];
@@ -145,7 +155,7 @@ function resumeTest() {
   renderQuestion();
 }
 function startTest() {
-  activeQuestions = getVisibleQuestions();
+  activeQuestions = getQuestionsForAttempt();
   if (!activeQuestions.length) return renderTestStart();
   currentQuestion = 0;
   selectedAnswers = activeQuestions.map(q => q.type === "multiple_choice" ? [] : null);
@@ -506,7 +516,7 @@ function getRandomAnswerSelection(question) {
 }
 function completeWithRandomAnswers() {
   if (!isDevEnabled()) return;
-  activeQuestions = getVisibleQuestions();
+  activeQuestions = getQuestionsForAttempt();
   if (!activeQuestions.length) return renderTestStart();
   try {
     currentQuestion = 0;
@@ -572,11 +582,11 @@ function renderResult() {
 }
 async function loadTests() {
   try {
-    const response=await fetch("tests/index.json?v=20261125-2",{cache:"no-store"});
+    const response=await fetch("tests/index.json?v=20261210-1",{cache:"no-store"});
     if(!response.ok) throw new Error("test index could not be loaded");
     const index=await response.json();
     tests=await Promise.all((index.tests||[]).map(async path=>{
-      const file=await fetch("tests/"+path+"?v=20261125-2",{cache:"no-store"});
+      const file=await fetch("tests/"+path+"?v=20261210-1",{cache:"no-store"});
       if(!file.ok) throw new Error("test file could not be loaded: "+path);
       const test=await file.json();
       test._basePath="tests/"+path.slice(0,path.lastIndexOf("/")+1);
