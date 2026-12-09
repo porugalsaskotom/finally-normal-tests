@@ -1,10 +1,14 @@
 # Instructions for AI agents
 
-For all user-facing copy in this project, follow the local `WRITING_RULES.md` file
+## shared and local standards
 
-Treat it as mandatory when writing or editing copy in the interface, bot messages, notifications, questions, results, help text, or other content visible to users
+Follow the shared Project Standards repository:
+- [Typography](https://github.com/porugalsaskotom/project-standards/blob/main/writing-rules/principles/typography.md)
+- [Interface minimalism](https://github.com/porugalsaskotom/project-standards/blob/main/writing-rules/principles/interface-minimalism.md)
 
-Do not treat these rules as code-style rules or apply them automatically to code, technical identifiers, or developer-only documentation
+Before editing user-facing copy, read both shared documents and the local extension at `writing-rules/principles/interface-minimalism.md`. The local file adds project-specific decisions; it does not replace the shared rules.
+
+These writing standards apply to interface text, test questions and results, help text, and other content visible to users. They are not code-style rules and do not automatically apply to source code, technical identifiers, or developer-only documentation.
 
 ## character assessment workspace
 
