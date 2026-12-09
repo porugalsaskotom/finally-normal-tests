@@ -10,19 +10,19 @@
   },
   "scores": {
     "sociability": 0.9,
-    "assertiveness": 0.9,
+    "assertiveness": 0.8,
     "energy_level": 1,
-    "compassion": 0.9,
-    "respectfulness": 0.7,
+    "compassion": 1,
+    "respectfulness": 0.8,
     "trust": 0.8,
-    "organization": 0.3,
+    "organization": 0.4,
     "productiveness": 0.9,
     "responsibility": 0.9,
     "anxiety": 0.6,
-    "depression": 0.4,
-    "emotional_volatility": 0.8,
-    "aesthetic_sensitivity": 0.4,
-    "intellectual_curiosity": 0.6,
+    "depression": 0.3,
+    "emotional_volatility": 0.7,
+    "aesthetic_sensitivity": 0.5,
+    "intellectual_curiosity": 0.5,
     "creative_imagination": 0.6
   }
 }
