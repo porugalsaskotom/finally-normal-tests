@@ -10,6 +10,12 @@ Before editing user-facing copy, read both shared documents and the local extens
 
 These writing standards apply to interface text, test questions and results, help text, and other content visible to users. They are not code-style rules and do not automatically apply to source code, technical identifiers, or developer-only documentation.
 
+## git workflow
+
+Follow the shared [Development workflow](https://github.com/porugalsaskotom/project-standards/blob/main/project-workflow/development.md).
+
+By default, work directly on this repository's default branch (`main`), commit requested changes there, and do not create feature branches or pull requests. Use another workflow only if the user explicitly asks for it.
+
 ## character assessment workspace
 
 When a task concerns character assessment, character comparisons, or character profiles for the Adventure Time character test, read `tests/adventure_time_character/character_assessments/README.md` and `tests/adventure_time_character/character_assessments/index.json` first
